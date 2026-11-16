@@ -9,6 +9,7 @@ from models import CMA
 from utils import set_seed, graph_collate_func, mkdir
 from configs import get_cfg_defaults
 from dataloader import DTIDataset, MultiDataLoader
+from dataloader import build_rank_dataloader, build_entity_ids
 from domain_adaptator import Discriminator
 from models import RandomLayer
 
@@ -20,6 +21,7 @@ import torch.nn as nn
 import time
 from time import time
 import argparse
+import sys
 import warnings, os
 import pandas as pd
 import numpy as np
@@ -55,6 +57,14 @@ parser.add_argument('--device', default=None, type=str,
 # KEY VALUE pairs are merged over the yaml, e.g.  ... --data biosnap ABLATION.ATTN_POOLING True
 parser.add_argument('opts', default=None, nargs=argparse.REMAINDER,
                     help="config overrides as trailing KEY VALUE pairs, e.g. ABLATION.ATTN_POOLING True")
+
+# ablation-rank-loss: CPU-only, data-free checks of the sampler, ranking loss and two-loader
+# training step. Handled before argparse so the required --cfg/--data/... are not needed.
+parser.add_argument('--self-test', action='store_true',
+                    help="run the RANK self-test (no GPU, no data) and exit; takes no other arguments")
+if '--self-test' in sys.argv[1:]:
+    from rank_selftest import run_self_test
+    sys.exit(run_self_test())
 
 args = parser.parse_args()
 
@@ -191,6 +201,22 @@ def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_mod
         val_generator = DataLoader(test_target_dataset, **params)
         test_generator = DataLoader(test_target_dataset, **params)
 
+    # ablation-rank-loss: loader B is built only when the flag is on. Its sampler draws from a
+    # private numpy Generator, but with the flag off it is not even constructed.
+    rank_generator = None
+    if cfg.RANK.USE:
+        if cfg.DA.USE or cfg.DA.TASK:
+            raise ValueError("RANK.USE is only supported for the plain (non-DA) training path")
+        rank_generator, rank_sampler = build_rank_dataloader(train_dataset, df_train, cfg.RANK, seed,
+                                                             num_workers=cfg.SOLVER.NUM_WORKERS)
+        print(rank_sampler.summary())
+        print(f"[RANK] loader A: {len(training_generator)} batches/epoch; loss={cfg.RANK.LOSS}, "
+              f"lambda={cfg.RANK.LAMBDA}, T={cfg.RANK.TEMPERATURE}")
+
+    # drug/protein ids for the per-pair test CSV (same scheme as result/failure_analysis/ids_*.csv)
+    full_csv = os.path.join('./datasets', args.data, 'full.csv')
+    entity_ids = build_entity_ids(full_csv) if os.path.exists(full_csv) else None
+
     model = CMA(protbert_model_path=esm_model_path,
                     chemberta_model_path=chemberta_model_path,
                     device=device, **cfg).to(device)
@@ -241,6 +267,8 @@ def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_mod
                       discriminator=domain_dmm,
                       experiment=experiment,
                       alpha=cfg["DA"]["LAMB_DA"] if cfg.DA.USE else 1.0,
+                      rank_dataloader=rank_generator,
+                      entity_ids=entity_ids,
                       **cfg)
 
     result = trainer.train()

@@ -3,8 +3,11 @@ import torch.nn as nn
 import copy
 import os
 import numpy as np
+import pandas as pd
+import torch.nn.functional as F
 from sklearn.metrics import roc_auc_score, average_precision_score, roc_curve, confusion_matrix, precision_recall_curve, precision_score, accuracy_score, recall_score, f1_score
 from models import binary_cross_entropy, cross_entropy_logits, entropy_logits, RandomLayer
+from models import within_protein_ranking_loss
 from domain_adaptator import ReverseLayerF
 
 from prettytable import PrettyTable
@@ -13,7 +16,7 @@ from tqdm import tqdm
 
 class Trainer(object):
     def __init__(self, model, optim, device, train_dataloader, val_dataloader, test_dataloader, opt_da=None, discriminator=None,
-                 experiment=None, alpha=1, **config):
+                 experiment=None, alpha=1, rank_dataloader=None, entity_ids=None, **config):
         self.model = model
         self.optim = optim
         self.device = device
@@ -65,10 +68,33 @@ class Trainer(object):
         self.config = config
         self.output_dir = config["RESULT"]["OUTPUT_DIR"]
 
+        # ablation-rank-loss: loader B + ranking settings. With RANK.USE False main.py passes
+        # rank_dataloader=None and none of this is used.
+        rank_cfg = config.get("RANK", None)
+        self.use_rank = bool(rank_cfg is not None and rank_cfg["USE"])
+        self.rank_dataloader = rank_dataloader
+        if self.use_rank:
+            if self.rank_dataloader is None:
+                raise ValueError("RANK.USE is True but no rank_dataloader was passed to Trainer")
+            if self.is_da:
+                raise ValueError("RANK.USE is not supported together with DA.USE")
+            if self.n_class != 1:
+                raise ValueError("RANK.USE needs DECODER.BINARY == 1 (single-logit head)")
+            self.rank_lambda = float(rank_cfg["LAMBDA"])
+            self.rank_loss_type = rank_cfg["LOSS"]
+            self.rank_temperature = float(rank_cfg["TEMPERATURE"])
+        self.rank_log = {"bce_a": [], "bce_b": [], "rank": [], "proteins": [], "unique_proteins": [],
+                         "steps_with_rank": [], "b_passes": []}
+        # (drug_ids, prot_ids) maps for the per-pair test CSV; None leaves the id columns blank
+        self.entity_ids = entity_ids
+
         valid_metric_header = ["# Epoch", "AUROC", "AUPRC", "F1", "Recall", "Precision", "Accuracy", "Val_loss"]
         test_metric_header = ["# Best Epoch", "AUROC", "AUPRC", "F1", "Sensitivity", "Specificity", "Accuracy",
                               "Threshold", "Test_loss"]
-        if not self.is_da:
+        if self.use_rank:
+            # Train_loss is the loader-A BCE, i.e. the same quantity the baseline reports
+            train_metric_header = ["# Epoch", "Train_loss", "BCE_B", "Rank_loss", "Rank_proteins"]
+        elif not self.is_da:
             train_metric_header = ["# Epoch", "Train_loss"]
         else:
             train_metric_header = ["# Epoch", "Train_loss", "Model_loss", "DA_Loss", "DA_Lambda"]
@@ -95,7 +121,14 @@ class Trainer(object):
         float2str = lambda x: '%0.4f' % x
         for i in range(self.epochs):
             self.current_epoch += 1
-            if not self.is_da:
+            if self.use_rank:
+                train_loss, bce_b, rank_loss, n_proteins = self.train_rank_epoch()
+                train_lst = ["epoch " + str(self.current_epoch)] + list(map(float2str, [train_loss, bce_b, rank_loss])) \
+                            + [str(n_proteins)]
+                if self.experiment:
+                    self.experiment.log_metric("train_epoch model loss", train_loss, epoch=self.current_epoch)
+                    self.experiment.log_metric("train_epoch rank loss", rank_loss, epoch=self.current_epoch)
+            elif not self.is_da:
                 train_loss = self.train_epoch()
                 train_lst = ["epoch " + str(self.current_epoch)] + list(map(float2str, [train_loss]))
                 if self.experiment:
@@ -207,6 +240,7 @@ class Trainer(object):
     def test(self, dataloader="test"):
         test_loss = 0
         y_label, y_pred = [], []
+        pair_smiles, pair_proteins, pair_bce = [], [], []   # ablation-rank-loss: test CSV only
 
         # iter1 - FIXED (CO-02): the best-epoch weights are loaded into the live model for the
         # test pass and put back afterwards, instead of keeping a second full CMA resident.
@@ -251,6 +285,12 @@ class Trainer(object):
                 test_loss += loss.item()
                 y_label.extend(labels.to("cpu").tolist())
                 y_pred.extend(n.to("cpu").tolist())
+                if dataloader == "test" and self.n_class == 1:
+                    # ablation-rank-loss: per-pair record for the predictions CSV; reads the
+                    # same n / labels as above and feeds nothing back into the metrics
+                    pair_smiles.extend(smiles_sequences)
+                    pair_proteins.extend(v_p_strings)
+                    pair_bce.extend(F.binary_cross_entropy(n, labels, reduction="none").to("cpu").tolist())
 
         # iter1 - FIXED (CO-02): restore the live (current-epoch) weights after a test pass
         self._restore_live_weights(live_state)
@@ -299,6 +339,10 @@ class Trainer(object):
                 self.experiment.log_curve("test_roc curve", fpr, tpr)
                 self.experiment.log_curve("test_pr curve", recall_pr_curve, prec_pr_curve)
 
+            if pair_bce:
+                self._write_test_predictions(data_loader, pair_smiles, pair_proteins, y_label, y_pred,
+                                             pair_bce, thred_optim)
+
             return auroc, auprc, f1_optimal, sensitivity_optimal, specificity_optimal, accuracy_optimal, eval_loss, thred_optim, precision_optimal
 
         else:
@@ -337,6 +381,29 @@ class Trainer(object):
             return float(valid_thresholds[np.argmax(valid_f1_at_threshold)])
         return 0.5
 
+    def _write_test_predictions(self, data_loader, smiles, proteins, labels, probs, bce, thred):
+        """ablation-rank-loss: per-pair test predictions, same columns as
+        result/failure_analysis/residual_cold_drug_test.csv. The test loader is unshuffled, so
+        the k-th prediction is dataset position k and row_idx is its test.csv row."""
+        list_ids = getattr(data_loader.dataset, "list_IDs", None)
+        row_idx = list(list_ids[:len(probs)]) if list_ids is not None else list(range(len(probs)))
+        drug_ids, prot_ids = self.entity_ids if self.entity_ids is not None else ({}, {})
+        out = pd.DataFrame({
+            "row_idx": row_idx,
+            "drug_id": [drug_ids.get(x, "") for x in smiles],
+            "smiles": smiles,
+            "protein_id": [prot_ids.get(x, "") for x in proteins],
+            "sequence": proteins,
+            "label": np.asarray(labels).astype(int),
+            "prob": probs,
+        })
+        out["pred"] = (out["prob"] >= thred).astype(int)
+        out["bce_loss"] = bce
+        os.makedirs(self.output_dir, exist_ok=True)
+        path = os.path.join(self.output_dir, "test_predictions.csv")
+        out.to_csv(path, index=False)
+        print(f"Wrote {len(out)} per-pair test predictions to {path}")
+
     # iter1 - FIXED (CO-02): puts the current-epoch weights back after the best-epoch test pass
     def _restore_live_weights(self, live_state):
         if live_state is not None:
@@ -358,6 +425,8 @@ class Trainer(object):
             "config": self.config,
             "best_epoch": self.best_epoch
         }
+        if self.use_rank:
+            state["rank_log"] = self.rank_log
         if self.is_da:
             state["train_model_loss"] = self.train_model_loss_epoch
             state["train_da_loss"] = self.train_da_loss_epoch
@@ -414,6 +483,84 @@ class Trainer(object):
         loss_epoch = loss_epoch / num_batches
         print(f'Training at Epoch {self.current_epoch} with training loss {loss_epoch:.4f}')
         return loss_epoch
+
+    def _next_rank_batch(self):
+        """Next loader-B batch. Re-iterating the DataLoader (not itertools.cycle, which would
+        cache and replay the first pass) makes every new pass re-draw the protein order and
+        the per-protein pair selection."""
+        try:
+            return next(self._rank_iter)
+        except StopIteration:
+            self._rank_iter = iter(self.rank_dataloader)
+            self._rank_passes += 1
+            return next(self._rank_iter)
+
+    def train_rank_epoch(self):
+        """ablation-rank-loss: per optimiser step
+             a. loader-A batch (the unchanged random loader): BCE, backward
+             b. loader-B batch (protein-grouped):            BCE + LAMBDA * ranking, backward
+             c. one optimiser step on the accumulated gradients
+        Batch A's tensors are released before batch B is loaded, so only one batch is resident
+        at a time. The epoch length is len(loader A); every epoch starts a fresh loader-B pass."""
+        self.model.train()
+        num_batches = len(self.train_dataloader)
+        self._rank_iter = iter(self.rank_dataloader)
+        self._rank_passes = 1
+        bce_a_sum = bce_b_sum = rank_sum = 0.0
+        proteins_sum = steps_with_rank = 0
+        proteins_seen = set()   # distinct loader-B protein ids this epoch
+
+        for i, (v_d, smiles_sequences, v_p, labels) in enumerate(tqdm(self.train_dataloader, desc=f"Epoch {self.current_epoch} Training")):
+            self.step += 1
+            self.optim.zero_grad()
+
+            # a. loader A
+            v_d = v_d.to(self.device)
+            labels = labels.float().to(self.device)
+            score = self.model(v_d, smiles_sequences, v_p, mode="train")[3]
+            loss_a = binary_cross_entropy(score, labels)[1]
+            loss_a.backward()
+            bce_a_sum += loss_a.item()
+            del v_d, smiles_sequences, v_p, labels, score, loss_a
+
+            # b. loader B
+            v_d_b, smiles_b, v_p_b, labels_b, protein_ids_b = self._next_rank_batch()
+            v_d_b = v_d_b.to(self.device)
+            labels_b = labels_b.float().to(self.device)
+            score_b = self.model(v_d_b, smiles_b, v_p_b, mode="train")[3]
+            bce_b = binary_cross_entropy(score_b, labels_b)[1]
+            rank_b, n_proteins = within_protein_ranking_loss(score_b, labels_b, protein_ids_b,
+                                                             loss_type=self.rank_loss_type,
+                                                             temperature=self.rank_temperature)
+            loss_b = bce_b + self.rank_lambda * rank_b
+            loss_b.backward()
+            bce_b_sum += bce_b.item()
+            proteins_seen.update(protein_ids_b.tolist())
+            if n_proteins > 0:
+                rank_sum += rank_b.item()
+                proteins_sum += n_proteins
+                steps_with_rank += 1
+            del v_d_b, smiles_b, v_p_b, labels_b, protein_ids_b, score_b, bce_b, rank_b, loss_b
+
+            # c. one step on the summed gradients
+            self.optim.step()
+
+        bce_a = bce_a_sum / num_batches
+        bce_b = bce_b_sum / num_batches
+        rank = rank_sum / steps_with_rank if steps_with_rank else float("nan")
+        self.rank_log["bce_a"].append(bce_a)
+        self.rank_log["bce_b"].append(bce_b)
+        self.rank_log["rank"].append(rank)
+        self.rank_log["proteins"].append(proteins_sum)
+        self.rank_log["unique_proteins"].append(len(proteins_seen))
+        self.rank_log["steps_with_rank"].append(steps_with_rank)
+        self.rank_log["b_passes"].append(self._rank_passes)
+        print(f"Training at Epoch {self.current_epoch} with training loss {bce_a:.4f} "
+              f"| loader B: BCE {bce_b:.4f}, rank ({self.rank_loss_type}) {rank:.4f}, "
+              f"{proteins_sum} protein terms over {steps_with_rank}/{num_batches} steps "
+              f"(mean {proteins_sum / max(steps_with_rank, 1):.2f}/step, {len(proteins_seen)} distinct proteins), "
+              f"{self._rank_passes} loader-B pass(es) started")
+        return bce_a, bce_b, rank, proteins_sum
 
     def train_da_epoch(self):
         self.model.train()

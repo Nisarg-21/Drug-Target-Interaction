@@ -33,6 +33,42 @@ def binary_cross_entropy(pred_output, labels):
     loss = loss_fct(n, labels)
     return n, loss
 
+def within_protein_ranking_loss(scores, labels, protein_ids, loss_type="pairwise", temperature=1.0):
+    """ablation-rank-loss: ranking loss on raw logits (pre-sigmoid), grouped by protein.
+
+    For each protein p with binders P and non-binders N in the batch:
+      pairwise : L_p = mean_{i in P, j in N} softplus(-(s_i - s_j))      (= log(1 + exp(-(s_i - s_j))))
+      listwise : L_p = -mean_{i in P} [ s_i/T - logsumexp(s_i/T, {s_j/T : j in N}) ]
+    Proteins with only one label in the batch are skipped. Returns (mean of L_p over
+    contributing proteins, number of contributing proteins); the loss is a zero that still
+    carries a graph when no protein contributes.
+    """
+    s = scores.reshape(-1)
+    y = labels.reshape(-1) > 0.5
+    g = protein_ids.reshape(-1).to(s.device)
+    if not (s.shape[0] == y.shape[0] == g.shape[0]):
+        raise ValueError(f"scores/labels/protein_ids length mismatch: {s.shape[0]}/{y.shape[0]}/{g.shape[0]}")
+
+    per_protein = []
+    for p in torch.unique(g):
+        in_p = g == p
+        s_pos, s_neg = s[in_p & y], s[in_p & ~y]
+        if s_pos.numel() == 0 or s_neg.numel() == 0:
+            continue
+        if loss_type == "pairwise":
+            per_protein.append(F.softplus(-(s_pos[:, None] - s_neg[None, :])).mean())
+        elif loss_type == "listwise":
+            z_pos, z_neg = s_pos / temperature, s_neg / temperature
+            # row i: [z_i, z_neg_1, ..., z_neg_|N|]
+            logits = torch.cat([z_pos[:, None], z_neg[None, :].expand(z_pos.shape[0], -1)], dim=1)
+            per_protein.append(-(z_pos - torch.logsumexp(logits, dim=1)).mean())
+        else:
+            raise ValueError(f"RANK.LOSS must be 'pairwise' or 'listwise', got {loss_type!r}")
+
+    if not per_protein:
+        return s.sum() * 0.0, 0
+    return torch.stack(per_protein).mean(), len(per_protein)
+
 def cross_entropy_logits(linear_output, label, weights=None): #loss function BCE in two steps of cdan, this part is broken
     class_output = F.log_softmax(linear_output, dim=1)
     n = F.softmax(linear_output, dim=1)[:, 1]

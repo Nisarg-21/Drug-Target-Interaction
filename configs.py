@@ -74,6 +74,18 @@ _C.DA.ORIGINAL_RANDOM = False
 _C.DA.RANDOM_DIM = 256
 _C.DA.USE_ENTROPY = True
 
+# ablation-rank-loss: within-protein ranking loss trained alongside BCE. Each optimiser step
+# takes one batch from the normal random loader (BCE) and one from a protein-grouped loader
+# (BCE + LAMBDA * ranking), accumulating gradients into a single step. USE = False builds no
+# grouped loader and leaves the baseline training path untouched.
+_C.RANK = CN()
+_C.RANK.USE = False           # master switch
+_C.RANK.LAMBDA = 0.2          # weight on the ranking term
+_C.RANK.PROTEINS_PER_BATCH = 4
+_C.RANK.DRUGS_PER_PROTEIN = 8
+_C.RANK.LOSS = "pairwise"     # "pairwise" or "listwise"
+_C.RANK.TEMPERATURE = 1.0     # only used by listwise
+
 _C.COMET = CN()
 _C.COMET.WORKSPACE = "pz-white"
 _C.COMET.PROJECT_NAME = "CMA"
