@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import copy
 import os
+import hashlib
 import numpy as np
 import pandas as pd
 import torch.nn.functional as F
@@ -16,7 +17,8 @@ from tqdm import tqdm
 
 class Trainer(object):
     def __init__(self, model, optim, device, train_dataloader, val_dataloader, test_dataloader, opt_da=None, discriminator=None,
-                 experiment=None, alpha=1, rank_dataloader=None, entity_ids=None, **config):
+                 experiment=None, alpha=1, rank_dataloader=None, entity_ids=None,
+                 struct_coverage=None, report_proteins=None, **config):
         self.model = model
         self.optim = optim
         self.device = device
@@ -87,6 +89,14 @@ class Trainer(object):
                          "steps_with_rank": [], "b_passes": []}
         # (drug_ids, prot_ids) maps for the per-pair test CSV; None leaves the id columns blank
         self.entity_ids = entity_ids
+        # iter7 S-02: md5(sequence) -> fraction of the retained span with real 3Di, for the
+        # structure_coverage column of the per-pair test CSV. Empty dict -> column left blank.
+        self.struct_coverage = struct_coverage or {}
+        # iter7 S-04: ligand-only arm only. The model is fed one fixed protein, so the
+        # sequences the test loader yields are all identical and useless for per-target
+        # analysis; this maps test-row index -> the pair's TRUE protein so the per-pair CSV
+        # still identifies the target. None on every other arm.
+        self.report_proteins = report_proteins
 
         valid_metric_header = ["# Epoch", "AUROC", "AUPRC", "F1", "Recall", "Precision", "Accuracy", "Val_loss"]
         test_metric_header = ["# Best Epoch", "AUROC", "AUPRC", "F1", "Sensitivity", "Specificity", "Accuracy",
@@ -182,17 +192,19 @@ class Trainer(object):
                 # every best model the run had found. Persist each new best immediately; the
                 # end-of-run save_result() below is unchanged and still writes its own files.
                 #
-                # Written via a temp file + os.replace() rather than straight to best_model.pth.
-                # This state_dict carries the frozen ESM-2/ChemBERTa weights too, so it is ~2.8 GB
-                # and takes seconds to write; a crash *during* that write would leave a
-                # truncated, unloadable best_model.pth - and would already have destroyed the
-                # previous good one. os.replace() is atomic on POSIX, so the file on disk is
-                # always either the previous best or the new one, never a half-written mix.
+                # Written via a temp file + os.replace() rather than straight to best_model.pth:
+                # a crash *during* that write would leave a truncated, unloadable
+                # best_model.pth - and would already have destroyed the previous good one.
+                # os.replace() is atomic on POSIX, so the file on disk is always either the
+                # previous best or the new one, never a half-written mix.
+                # iter7 S-03: only the trainable parameters are written (see _trainable_state),
+                # which drops the frozen ESM-2/ChemBERTa copies and with them most of the ~2.8 GB.
                 os.makedirs(self.output_dir, exist_ok=True)
                 best_ckpt_path = os.path.join(self.output_dir, "best_model.pth")
-                tmp_ckpt_path = f"{best_ckpt_path}.tmp"
-                torch.save(self.best_model_state, tmp_ckpt_path)
-                os.replace(tmp_ckpt_path, best_ckpt_path)
+                n_frozen = self._save_trainable(self.best_model_state, best_ckpt_path, atomic=True)
+                if self.best_epoch == self.current_epoch and self.current_epoch <= 1:
+                    print(f"Checkpoint holds trainable parameters only "
+                          f"({n_frozen} frozen encoder tensors excluded)")
 
 
             print('Validation at Epoch ' + str(self.current_epoch) + ' with validation loss ' + str(val_loss),
@@ -388,6 +400,12 @@ class Trainer(object):
         list_ids = getattr(data_loader.dataset, "list_IDs", None)
         row_idx = list(list_ids[:len(probs)]) if list_ids is not None else list(range(len(probs)))
         drug_ids, prot_ids = self.entity_ids if self.entity_ids is not None else ({}, {})
+        # iter7 S-04: report the true target, not the fixed stand-in the model was fed
+        protein_input = "real"
+        if self.report_proteins is not None:
+            fed = hashlib.md5(proteins[0].encode("utf-8")).hexdigest()[:8] if proteins else "?"
+            protein_input = f"fixed:{fed}"
+            proteins = [self.report_proteins.get(r, p) for r, p in zip(row_idx, proteins)]
         out = pd.DataFrame({
             "row_idx": row_idx,
             "drug_id": [drug_ids.get(x, "") for x in smiles],
@@ -399,10 +417,45 @@ class Trainer(object):
         })
         out["pred"] = (out["prob"] >= thred).astype(int)
         out["bce_loss"] = bce
+        # iter7 S-02: structure coverage of the target, over the span the model actually
+        # retains. 0.0 for a sequence-only protein; blank only if the Foldseek output was
+        # missing at launch. Keyed by md5(sequence), the key every cache in this repo uses.
+        if self.struct_coverage:
+            out["structure_coverage"] = [
+                self.struct_coverage.get(hashlib.md5(s.encode("utf-8")).hexdigest(), np.nan)
+                for s in proteins
+            ]
+            missing = int(out["structure_coverage"].isna().sum())
+            if missing:
+                print(f"Warning: {missing} test proteins had no structure-coverage entry")
+        else:
+            out["structure_coverage"] = np.nan
+        out["protein_input"] = protein_input
         os.makedirs(self.output_dir, exist_ok=True)
         path = os.path.join(self.output_dir, "test_predictions.csv")
         out.to_csv(path, index=False)
         print(f"Wrote {len(out)} per-pair test predictions to {path}")
+
+    # iter7 S-03: ESM-2 650M and ChemBERTa are frozen - pinned to eval(), run under
+    # no_grad(), never updated - but they are submodules of CMA, so state_dict() carries
+    # them and every best_model.pth was ~2.8 GB of weights identical to the files in
+    # esm2_model/ and chemberta_model/. requires_grad cannot be used to filter them: it is
+    # still True on those parameters (they simply never receive gradients), so the frozen
+    # modules are named explicitly here. Reload with strict=False - CMA.__init__ already
+    # restores both encoders from --esm_path / --chemberta_path.
+    FROZEN_PREFIXES = ("protein_extractor.model.", "chemberta_encoder.model.")
+
+    @classmethod
+    def _trainable_state(cls, state):
+        return {k: v for k, v in state.items() if not k.startswith(cls.FROZEN_PREFIXES)}
+
+    def _save_trainable(self, state, path, atomic=False):
+        trainable = self._trainable_state(state)
+        target = f"{path}.tmp" if atomic else path
+        torch.save(trainable, target)
+        if atomic:
+            os.replace(target, path)
+        return len(state) - len(trainable)
 
     # iter1 - FIXED (CO-02): puts the current-epoch weights back after the best-epoch test pass
     def _restore_live_weights(self, live_state):
@@ -414,9 +467,11 @@ class Trainer(object):
 
         # iter1 - FIXED (CO-02): the best weights are a stored state_dict, not a second live model
         if self.config["RESULT"]["SAVE_MODEL"] and self.best_model_state is not None:
-            torch.save(self.best_model_state,
-                       os.path.join(self.output_dir, f"best_model_epoch_{self.best_epoch}.pth"))
-            torch.save(self.model.state_dict(), os.path.join(self.output_dir, f"model_epoch_{self.current_epoch}.pth"))
+            # iter7 S-03: trainable parameters only, as for best_model.pth above
+            self._save_trainable(self.best_model_state,
+                                 os.path.join(self.output_dir, f"best_model_epoch_{self.best_epoch}.pth"))
+            self._save_trainable(self.model.state_dict(),
+                                 os.path.join(self.output_dir, f"model_epoch_{self.current_epoch}.pth"))
 
         state = {
             "train_epoch_loss": self.train_loss_epoch,

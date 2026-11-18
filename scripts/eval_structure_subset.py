@@ -90,7 +90,18 @@ def main():
                 device=device, **cfg).to(device)
     state = torch.load(os.path.join(args.run_dir, "best_model.pth"), map_location=device,
                        weights_only=True)
-    model.load_state_dict(state)
+    # iter7 S-03: checkpoints hold trainable parameters only, so the frozen ESM-2 /
+    # ChemBERTa keys are absent - CMA.__init__ above already loaded them from
+    # --esm_path / --chemberta_path. Anything else missing is a real mismatch.
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    frozen = tuple(p for p in ("protein_extractor.model.", "chemberta_encoder.model."))
+    unaccounted = [k for k in missing if not k.startswith(frozen)]
+    if unexpected or unaccounted:
+        raise SystemExit(f"checkpoint does not match the model: "
+                         f"{len(unaccounted)} unexpectedly missing {unaccounted[:5]}, "
+                         f"{len(unexpected)} unexpected {list(unexpected)[:5]}")
+    print(f"loaded {len(state)} trainable tensors "
+          f"({len(missing) - len(unaccounted)} frozen encoder keys supplied by the checkpoints)")
 
     batch_size = int(cfg["SOLVER"]["BATCH_SIZE"])
     full_y, full_p = score(model, test, batch_size, device)

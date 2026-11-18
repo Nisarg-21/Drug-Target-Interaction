@@ -55,6 +55,121 @@ def sequence_cache_key(sequence):
     return hashlib.md5(sequence.encode("utf-8")).hexdigest()
 
 
+# SaProt's mask token for the structural half of a residue pair (run_foldseek.py:53).
+MASK_3DI = "#"
+DEFAULT_SAPROT_SEQUENCES = os.path.join(_CACHE_ROOT, "saprot_sequences.json")
+
+
+def structure_coverage_by_md5(sequences_path=None, max_residues=SAPROT_MAX_LENGTH - 2):
+    """md5(sequence) -> fraction of the RETAINED span that carries real 3Di.
+
+    The retained span is min(len(sequence), max_residues) - what the tokenizer
+    keeps - so a protein whose structure stops early is not credited for
+    residues the model never sees. A sequence-only protein (all '#') scores 0.0.
+
+    Returns {} if the Foldseek output is absent, so a run on a box without it
+    still produces a predictions CSV (the column is then empty).
+    """
+    path = sequences_path or DEFAULT_SAPROT_SEQUENCES
+    if not os.path.exists(path):
+        return {}
+    import json
+    with open(path, "r", encoding="utf-8") as handle:
+        records = json.load(handle)["records"]
+
+    coverage = {}
+    for key, record in records.items():
+        # even positions are amino acids, odd positions the 3Di slots
+        three_di = record["saprot_sequence"][1::2]
+        span = min(len(three_di), max_residues)
+        if span <= 0:
+            coverage[key] = 0.0
+            continue
+        real = sum(1 for token in three_di[:span] if token != MASK_3DI)
+        coverage[key] = real / span
+    return coverage
+
+
+def verify_cache_arms(cache_dir_in_use, full_cache_dir, masked_cache_dir):
+    """Startup guard for the SaProt full-vs-masked ablation.
+
+    The two arms differ ONLY in their cache directory: both are keyed by
+    md5(raw sequence), so pointing the masked arm at cache/saprot would make it
+    silently train on full-3Di embeddings and the ablation would compare an arm
+    against itself. Nothing downstream can notice, so it is checked here.
+
+    Raises RuntimeError unless:
+      1. the full and masked directories are different real paths,
+      2. the directory actually in use is one of them,
+      3. for a probe protein that has real 3Di, the two caches hold genuinely
+         different embeddings (proving the masked cache was rebuilt, not copied).
+    """
+    paths = {name: os.path.realpath(p) for name, p in
+             (("full", full_cache_dir), ("masked", masked_cache_dir))}
+    in_use = os.path.realpath(cache_dir_in_use)
+
+    if paths["full"] == paths["masked"]:
+        raise RuntimeError(
+            "SaProt cache arms collide: PROTEIN.SAPROT_FULL_CACHE_DIR and "
+            "PROTEIN.SAPROT_MASKED_CACHE_DIR both resolve to {}. The two arms are "
+            "distinguished by nothing else - both cache files are keyed by "
+            "md5(sequence) - so this would compare the full-3Di arm against "
+            "itself.".format(paths["full"]))
+
+    if in_use not in paths.values():
+        raise RuntimeError(
+            "PROTEIN.SAPROT_CACHE_DIR resolves to {}, which is neither the full "
+            "arm ({}) nor the masked arm ({}). Refusing to run an arm that is not "
+            "one of the two being compared.".format(in_use, paths["full"], paths["masked"]))
+
+    for name, path in paths.items():
+        if not os.path.isdir(path):
+            raise RuntimeError("SaProt {} cache directory does not exist: {}".format(name, path))
+
+    # --- 3. the two caches must really hold different numbers for a structured protein
+    probe = None
+    for name in sorted(os.listdir(paths["full"])):
+        if not name.endswith(".pt"):
+            continue
+        key = name[:-3]
+        if not os.path.exists(os.path.join(paths["masked"], name)):
+            continue
+        record = torch.load(os.path.join(paths["full"], name), map_location="cpu",
+                            weights_only=True)
+        if int(record.get("has_structure", 0)) == 1:
+            probe = (key, record)
+            break
+
+    if probe is None:
+        raise RuntimeError(
+            "no protein in {} has has_structure=1 with a counterpart in {}, so the "
+            "full arm carries no structural information to ablate. Re-run "
+            "scripts/run_foldseek.py and scripts/precompute_saprot.py."
+            .format(paths["full"], paths["masked"]))
+
+    key, full_record = probe
+    masked_record = torch.load(os.path.join(paths["masked"], key + ".pt"),
+                               map_location="cpu", weights_only=True)
+    same_shape = full_record["features"].shape == masked_record["features"].shape
+    if same_shape and torch.equal(full_record["features"], masked_record["features"]):
+        raise RuntimeError(
+            "SaProt caches {} and {} hold IDENTICAL embeddings for probe protein md5 "
+            "{} (has_structure=1). The masked cache was copied rather than recomputed "
+            "with --mask-all, so the ablation would be a no-op."
+            .format(paths["full"], paths["masked"], key))
+
+    delta = ((full_record["features"] - masked_record["features"]).abs().mean().item()
+             if same_shape else float("nan"))
+    print("[saprot-guard] arm in use : {}".format(in_use))
+    print("[saprot-guard] full   arm : {}".format(paths["full"]))
+    print("[saprot-guard] masked arm : {}".format(paths["masked"]))
+    print("[saprot-guard] probe md5 {} (has_structure={} in the full arm, {} in the masked "
+          "arm) -> caches differ, mean |full - masked| = {:.4f}".format(
+              key, int(full_record.get("has_structure", 0)),
+              int(masked_record.get("has_structure", 0)), delta))
+    return {"probe_md5": key, "mean_abs_delta": delta, "arm_in_use": in_use}
+
+
 class SaProtModel:
     """Thin wrapper over the SaProt checkpoint. Precompute-time only."""
 

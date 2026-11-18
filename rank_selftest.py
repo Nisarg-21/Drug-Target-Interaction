@@ -279,8 +279,13 @@ def test_training_step():
         tr.best_thred = 0.5
         tr.test(dataloader="test")
         out = pd.read_csv(os.path.join(tmp, "test_predictions.csv"))
-        want_cols = ["row_idx", "drug_id", "smiles", "protein_id", "sequence", "label", "prob", "pred", "bce_loss"]
+        # iter7 S-02: structure_coverage appended by _write_test_predictions. This Trainer is
+        # built without struct_coverage, so the column is present but all-NaN.
+        want_cols = ["row_idx", "drug_id", "smiles", "protein_id", "sequence", "label", "prob",
+                     "pred", "bce_loss", "structure_coverage", "protein_input"]
         check(list(out.columns) == want_cols, f"test CSV columns: {list(out.columns)}")
+        check(out["structure_coverage"].isna().all(),
+              "structure_coverage blank when no coverage map was passed")
         check(len(out) == len(df) and (out.row_idx.values == df.index.values).all()
               and (out.label.values == df.Y.values).all() and (out.smiles.values == df.SMILES.values).all(),
               "test CSV rows aligned with the test dataframe")

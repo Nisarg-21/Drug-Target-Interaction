@@ -34,6 +34,17 @@ _C.PROTEIN.ENCODER = "esm2"
 # SaProt cache directory, repo-relative unless absolute. cache/saprot is the full-3Di
 # arm; cache/saprot_masked (precompute_saprot.py --mask-all) is the sequence-only arm.
 _C.PROTEIN.SAPROT_CACHE_DIR = "cache/saprot"
+# iter7 S-01: the two arms of the structure ablation. Both caches are keyed by
+# md5(raw sequence), so the ONLY thing separating the arms is which directory is
+# read - point the masked arm at the full cache and it silently trains on 3Di
+# embeddings while reporting itself as the sequence-only control. main.py calls
+# encoders.saprot.verify_cache_arms() at startup to reject that, and to prove the
+# two caches hold different numbers for a protein that has real 3Di.
+_C.PROTEIN.SAPROT_FULL_CACHE_DIR = "cache/saprot"
+_C.PROTEIN.SAPROT_MASKED_CACHE_DIR = "cache/saprot_masked"
+# iter7 S-02: Foldseek 3Di output, used only to annotate the per-pair test CSV with
+# each target's structure coverage. Missing file -> the column is written empty.
+_C.PROTEIN.SAPROT_SEQUENCES = "cache/saprot_sequences.json"
 
 _C.BCN = CN()
 _C.BCN.HEADS = 8
@@ -85,6 +96,26 @@ _C.RANK.PROTEINS_PER_BATCH = 4
 _C.RANK.DRUGS_PER_PROTEIN = 8
 _C.RANK.LOSS = "pairwise"     # "pairwise" or "listwise"
 _C.RANK.TEMPERATURE = 1.0     # only used by listwise
+
+# iter7 S-04: ligand-only control. Every pair's Protein string is replaced - in train,
+# val AND test - by one fixed sequence, so no target identity reaches the model while the
+# architecture, parameter count and dataloader stay byte-for-byte the baseline's. What the
+# arm measures is therefore the ligand bias alone: how far a model gets from the drug and
+# the label prior, with the protein branch present but carrying no information.
+#
+# Rejected alternatives:
+#   zeroing v_p   - makes every key identical, so softmax attention over them is uniform
+#                   and the pooled vector is a constant: the DRUG signal disappears too
+#                   and the arm degenerates to predicting the prior (AUROC 0.5 by
+#                   construction), which measures nothing.
+#   skipping bcn  - conceptually cleanest ("no protein branch") but deletes the four
+#                   attention projections, so it is a smaller model and no longer an
+#                   apples-to-apples capacity comparison.
+# The fixed sequence must exist in every feature cache, so it is named by protein_index
+# into <data>/full.csv (1 = first appearance) rather than written out literally.
+_C.ABLATION = CN()
+_C.ABLATION.LIGAND_ONLY = False
+_C.ABLATION.LIGAND_ONLY_PROTEIN_INDEX = 1
 
 _C.COMET = CN()
 _C.COMET.WORKSPACE = "pz-white"

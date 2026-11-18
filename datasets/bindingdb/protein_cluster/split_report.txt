@@ -1,0 +1,84 @@
+==============================================================================
+BindingDB protein-sequence-cluster split
+==============================================================================
+input       : /home/dmlab/nisarg/CMA-DTI/datasets/bindingdb/full.csv
+output dir  : /home/dmlab/nisarg/CMA-DTI/datasets/bindingdb/protein_cluster
+seed        : 42
+max residues: 510 (the span the model sees; drives grouping and the leak check)
+target      : 70/10/20 of PAIRS; whole groups only; greedy fill on shuffled groups
+
+[clustering]
+  mmseqs version : 18.8cc5c
+  command        : /home/dmlab/miniconda3/envs/mmseqs/bin/mmseqs easy-cluster /home/dmlab/nisarg/CMA-DTI/datasets/bindingdb/protein_cluster/_mmseqs_work/proteins.fasta /home/dmlab/nisarg/CMA-DTI/datasets/bindingdb/protein_cluster/_mmseqs_work/clu /home/dmlab/nisarg/CMA-DTI/datasets/bindingdb/protein_cluster/_mmseqs_work/tmp --min-seq-id 0.4 -c 0.8 --cov-mode 0 --threads 32
+  thresholds     : --min-seq-id 0.4  -c 0.8  --cov-mode 0
+  (FASTA headers are protein_index; mmseqs paths above were temporary and deleted)
+
+[grouping: mmseqs clusters UNION identical first-510 residues]
+  mmseqs clusters                    : 1278
+  identical-prefix groups (>=2 prot) : 22 covering 66 proteins
+  of those, NOT already in one mmseqs cluster : 6
+  union-find merges performed        : 4
+  final groups assigned to partitions: 1274
+  (a group is the unit of assignment; cluster_id = smallest protein_index in it)
+
+[partitions]
+  part     pairs  %pairs  proteins   %prot  clusters     drugs pos_rate
+  train    34130  69.37%      1759  67.06%       837     13299   0.4219
+  val       4608   9.37%       171   6.52%        80      3265   0.2971
+  test     10461  21.26%       693  26.42%       357      6165   0.4688
+  all      49199 100.00%      2623 100.00%      1274     14643   0.4202
+  (drugs are NOT held out: 5126 of 6165 test drugs also appear in train)
+
+[eligibility: test proteins with >= 5 positives AND >= 5 negatives]
+  eligible test proteins : 82 of 693 (11.8%)
+  pairs on eligible      : 6585 of 10461 test pairs (62.9%)
+  clusters represented   : 49 of 357 test clusters
+  (for reference, train: 209 of 1759 proteins eligible)
+  (for reference, val  : 34 of 171 proteins eligible)
+
+[pairs per test protein]
+  n=693 mean=15.1 | min=1 p25=1 median=3 p75=9 p90=29 max=985
+             1 pairs   :   217
+           2-4 pairs   :   208
+           5-9 pairs   :   100
+         10-19 pairs   :    62
+         20-49 pairs   :    58
+         50-99 pairs   :    25
+       100-499 pairs   :    22
+         >=500 pairs   :     1
+  positives per test protein: n=693 mean=7.1 | min=0 p25=0 median=1 p75=3 p90=11 max=957
+  negatives per test protein: n=693 mean=8.0 | min=0 p25=0 median=1 p75=5 p90=19 max=300
+  test proteins with only one class: 177 all-pos, 272 all-neg
+
+[group size distribution, post-merge]  (1274 groups over 2623 proteins)
+  proteins/group: n=1274 mean=2.1 | min=1 p25=1 median=1 p75=2 p90=4 max=24
+             1 proteins:   762
+             2 proteins:   248
+           3-4 proteins:   156
+           5-9 proteins:    85
+         10-19 proteins:    21
+         20-49 proteins:     2
+          >=50 proteins:     0
+  singleton groups: 762 (29.1% of proteins)
+  pairs/group   : n=1274 mean=38.6 | min=1 p25=2 median=5 p75=18 p90=74 max=2679
+  largest groups by pairs:
+    cluster_id proteins   pairs  %pairs  partition
+             1       15    2679   5.45%  train
+             4        2    1409   2.86%  train
+            78        1    1233   2.51%  val
+            19       10    1173   2.38%  train
+            68        7    1153   2.34%  test
+            16       14    1109   2.25%  train
+           101        9     993   2.02%  train
+            53        2     988   2.01%  train
+            36        3     945   1.92%  train
+            87        7     825   1.68%  train
+
+[sequences longer than --max-residues 510]
+  proteins: 1190 of 2623 (45.4%) | pairs on them: 25676
+  by partition: train 780, val 75, test 335
+
+[leak check (post-condition): sha1 of first 510 residues -> one partition]
+  hash groups: 2579 for 2623 proteins (22 groups with >1 protein)
+  PASSED: no truncated-sequence group spans more than one partition
+

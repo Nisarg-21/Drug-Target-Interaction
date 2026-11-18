@@ -23,6 +23,8 @@ from time import time
 import argparse
 import sys
 import warnings, os
+import hashlib
+import shlex
 import pandas as pd
 import numpy as np
 
@@ -32,8 +34,12 @@ parser.add_argument('--data', required=True, type=str, metavar='TASK',
                     help='dataset')
 # iter1 - FIXED (C-07, C-08): added cold_drug/cold_protein; dropped the dangling 'cold' choice,
 # which argparse accepted even though no datasets/*/cold directory has ever existed.
+# iter7 S-05: protein_cluster is the homology-aware split from
+# scripts/make_cluster_split.py (mmseqs clusters + identical-510-residue-prefix groups,
+# whole groups per partition). 'cluster' remains DrugBAN's cross-domain setting, which
+# needs DA.TASK and has no val file - the two are different things.
 parser.add_argument('--split', default='random', type=str, metavar='S', help="split task",
-                    choices=['random', 'cold_drug', 'cold_protein', 'cluster'])
+                    choices=['random', 'cold_drug', 'cold_protein', 'cluster', 'protein_cluster'])
 parser.add_argument('--num_runs', default=1, type=int, help="Number of independent runs")
 # iter3 - FIXED (C-11): the default was a hardcoded 2048 that always won, so SOLVER.SEED in the
 # yaml was silently dead. None means "not passed", and the seed then comes from the config;
@@ -98,6 +104,51 @@ def resolve_output_dir(cfg, args, seed):
     return os.path.join(base, f"seed{seed}") if args.num_runs > 1 else base
 
 
+def write_provenance(cfg, args, seed, device, repo_root):
+    """iter7 S-06: every run records the command that launched it and the exact commit it
+    ran, next to its own metrics. Relying on the queue script to log this means an
+    interactive re-run leaves no trace, and months later the metrics cannot be tied to a
+    code state. Written before training starts, so a crashed run still says what it was."""
+    import datetime
+    import json
+    import subprocess
+    # NB: this module does `import time` then `from time import time`, so the name `time`
+    # is the function, not the module - hence datetime here rather than time.strftime.
+
+    def git(*cmd):
+        try:
+            return subprocess.run(("git",) + cmd, cwd=repo_root, capture_output=True,
+                                  text=True, check=True).stdout.strip()
+        except (subprocess.CalledProcessError, OSError):
+            return None
+
+    dirty = git("status", "--porcelain")
+    provenance = {
+        "command": " ".join(shlex.quote(a) for a in [sys.executable] + sys.argv),
+        "argv": sys.argv,
+        "git_commit": git("rev-parse", "HEAD"),
+        "git_branch": git("rev-parse", "--abbrev-ref", "HEAD"),
+        "git_dirty": bool(dirty),
+        "git_dirty_files": (dirty or "").split("\n") if dirty else [],
+        "data": args.data,
+        "split": args.split,
+        "seed": seed,
+        "device": str(device),
+        "started": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "hostname": os.uname().nodename,
+        "config_yaml": cfg.dump(),
+    }
+    os.makedirs(cfg.RESULT.OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(cfg.RESULT.OUTPUT_DIR, "run_provenance.json"), "w") as handle:
+        json.dump(provenance, handle, indent=2, sort_keys=True)
+    print(f"Provenance: commit {provenance['git_commit']} "
+          f"({provenance['git_branch']}{', DIRTY' if provenance['git_dirty'] else ''}) "
+          f"-> {cfg.RESULT.OUTPUT_DIR}/run_provenance.json")
+    if provenance["git_dirty"]:
+        print(f"Warning: working tree has {len(provenance['git_dirty_files'])} uncommitted "
+              f"change(s); this run is not reproducible from {provenance['git_commit']} alone")
+
+
 def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_model_path):
     # iter3 - the caller now hands us a fully resolved cfg (yaml merged, OUTPUT_DIR namespaced),
     # so re-merging args.cfg here would just undo the OUTPUT_DIR it computed.
@@ -116,8 +167,24 @@ def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_mod
     print(f"Running on: {device}")
     print(f"Writing results to: {cfg.RESULT.OUTPUT_DIR}", end="\n\n")
 
+    # iter7 S-01: fail at launch, before any data or weights are touched, if the two
+    # SaProt arms would read the same cache (see encoders.saprot.verify_cache_arms).
+    repo_root = os.path.dirname(os.path.abspath(__file__))
+    write_provenance(cfg, args, seed, device, repo_root)
+
+    if str(cfg.PROTEIN.ENCODER).lower() == "saprot":
+        from encoders.saprot import verify_cache_arms
+        verify_cache_arms(
+            os.path.join(repo_root, cfg.PROTEIN.SAPROT_CACHE_DIR),
+            os.path.join(repo_root, cfg.PROTEIN.SAPROT_FULL_CACHE_DIR),
+            os.path.join(repo_root, cfg.PROTEIN.SAPROT_MASKED_CACHE_DIR),
+        )
+
     dataFolder = f'./datasets/{args.data}'
     dataFolder = os.path.join(dataFolder, str(args.split))
+
+    full_csv = os.path.join('./datasets', args.data, 'full.csv')
+    report_proteins = None      # iter7 S-04: set only by the ligand-only arm, below
 
     if not cfg.DA.TASK:
         train_path = os.path.join(dataFolder, 'train.csv')
@@ -126,6 +193,27 @@ def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_mod
         df_train = pd.read_csv(train_path)
         df_val = pd.read_csv(val_path)
         df_test = pd.read_csv(test_path)
+
+        # iter7 S-04: ligand-only control. Substituting the Protein column here - after the
+        # CSVs are read, before any Dataset exists - is what keeps the dataloader, collate
+        # function, encoder and feature cache identical to the baseline's. The true targets
+        # are kept for the per-pair CSV so the arm can still be scored per target.
+        if cfg.ABLATION.LIGAND_ONLY:
+            if cfg.DA.USE or cfg.DA.TASK:
+                raise ValueError("ABLATION.LIGAND_ONLY is only supported on the plain (non-DA) path")
+            fixed_idx = int(cfg.ABLATION.LIGAND_ONLY_PROTEIN_INDEX)
+            all_seqs = pd.unique(pd.read_csv(full_csv)["Protein"])
+            if not 1 <= fixed_idx <= len(all_seqs):
+                raise ValueError(f"ABLATION.LIGAND_ONLY_PROTEIN_INDEX {fixed_idx} outside "
+                                 f"1..{len(all_seqs)} for {full_csv}")
+            fixed_seq = all_seqs[fixed_idx - 1]
+            report_proteins = dict(zip(df_test.index.values, df_test["Protein"]))
+            for frame in (df_train, df_val, df_test):
+                frame["Protein"] = fixed_seq
+            print(f"[ligand-only] every pair's protein replaced by protein_index={fixed_idx} "
+                  f"(P{fixed_idx:04d}, length {len(fixed_seq)}, "
+                  f"md5 {hashlib.md5(fixed_seq.encode()).hexdigest()[:8]}); "
+                  f"train/val/test all substituted, true targets kept for the test CSV")
 
         train_dataset = DTIDataset(df_train.index.values, df_train)
         val_dataset = DTIDataset(df_val.index.values, df_val)
@@ -214,8 +302,18 @@ def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_mod
               f"lambda={cfg.RANK.LAMBDA}, T={cfg.RANK.TEMPERATURE}")
 
     # drug/protein ids for the per-pair test CSV (same scheme as result/failure_analysis/ids_*.csv)
-    full_csv = os.path.join('./datasets', args.data, 'full.csv')
     entity_ids = build_entity_ids(full_csv) if os.path.exists(full_csv) else None
+
+    # iter7 S-02: per-target structure coverage for the per-pair test CSV. Computed for
+    # every arm, not just the SaProt ones, so the ESM-2 and ligand-only rows can be split
+    # by structure coverage with the same column.
+    from encoders.saprot import structure_coverage_by_md5
+    struct_coverage = structure_coverage_by_md5(
+        os.path.join(repo_root, cfg.PROTEIN.SAPROT_SEQUENCES))
+    print(f"[struct-cov] {len(struct_coverage)} proteins annotated from "
+          f"{cfg.PROTEIN.SAPROT_SEQUENCES}" if struct_coverage else
+          f"[struct-cov] {cfg.PROTEIN.SAPROT_SEQUENCES} not found; "
+          f"test CSV structure_coverage column will be empty")
 
     model = CMA(protbert_model_path=esm_model_path,
                     chemberta_model_path=chemberta_model_path,
@@ -269,6 +367,8 @@ def run_single_experiment(cfg, args, device, seed, esm_model_path, chemberta_mod
                       alpha=cfg["DA"]["LAMB_DA"] if cfg.DA.USE else 1.0,
                       rank_dataloader=rank_generator,
                       entity_ids=entity_ids,
+                      struct_coverage=struct_coverage,
+                      report_proteins=report_proteins,
                       **cfg)
 
     result = trainer.train()
