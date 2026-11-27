@@ -1,0 +1,70 @@
+mask-all: every 3Di slot replaced with '#'
+proteins: 4015  with 3Di: 0  sequence-only: 4015
+device: cuda
+Loading weights:   0%|          | 0/538 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 306/538 [00:00<00:00, 3009.15it/s]Loading weights: 100%|██████████| 538/538 [00:00<00:00, 3507.30it/s]
+[transformers] [1mEsmForMaskedLM LOAD REPORT[0m from: westlake-repl/SaProt_650M_AF2
+Key                                | Status  | 
+-----------------------------------+---------+-
+esm.contact_head.regression.bias   | MISSING | 
+esm.contact_head.regression.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+SaProt output dim: 1280
+[saprot] 4015 proteins, 0 already cached, 4015 to do
+  [saprot 100/4015] done=100 skipped=0
+  [saprot 200/4015] done=200 skipped=0
+  [saprot 300/4015] done=300 skipped=0
+  [saprot 400/4015] done=400 skipped=0
+  [saprot 500/4015] done=500 skipped=0
+  [saprot 600/4015] done=600 skipped=0
+  [saprot 700/4015] done=700 skipped=0
+  [saprot 800/4015] done=800 skipped=0
+  [saprot 900/4015] done=900 skipped=0
+  [saprot 1000/4015] done=1000 skipped=0
+  [saprot 1100/4015] done=1100 skipped=0
+  [saprot 1200/4015] done=1200 skipped=0
+  [saprot 1300/4015] done=1300 skipped=0
+  [saprot 1400/4015] done=1400 skipped=0
+  [saprot 1500/4015] done=1500 skipped=0
+  [saprot 1600/4015] done=1600 skipped=0
+  [saprot 1700/4015] done=1700 skipped=0
+  [saprot 1800/4015] done=1800 skipped=0
+  [saprot 1900/4015] done=1900 skipped=0
+  [saprot 2000/4015] done=2000 skipped=0
+  [saprot 2100/4015] done=2100 skipped=0
+  [saprot 2200/4015] done=2200 skipped=0
+  [saprot 2300/4015] done=2300 skipped=0
+  [saprot 2400/4015] done=2400 skipped=0
+  [saprot 2500/4015] done=2500 skipped=0
+  [saprot 2600/4015] done=2600 skipped=0
+  [saprot 2700/4015] done=2700 skipped=0
+  [saprot 2800/4015] done=2800 skipped=0
+  [saprot 2900/4015] done=2900 skipped=0
+  [saprot 3000/4015] done=3000 skipped=0
+  [saprot 3100/4015] done=3100 skipped=0
+  [saprot 3200/4015] done=3200 skipped=0
+  [saprot 3300/4015] done=3300 skipped=0
+  [saprot 3400/4015] done=3400 skipped=0
+  [saprot 3500/4015] done=3500 skipped=0
+  [saprot 3600/4015] done=3600 skipped=0
+  [saprot 3700/4015] done=3700 skipped=0
+  [saprot 3800/4015] done=3800 skipped=0
+  [saprot 3900/4015] done=3900 skipped=0
+  [saprot 4000/4015] done=4000 skipped=0
+  [saprot 4015/4015] done=4015 skipped=0
+
+SaProt precompute report
+========================================================================
+generated: 2026-10-20 07:57:19
+model output dim: 1280
+
+  proteins expected         : 4015
+  cached records on disk    : 4015
+  still missing             : 0
+
+  written this run          : 4015
+  already cached (skipped)  : 0
+  failed / skipped          : 0
+report -> cache/saprot_masked_report.txt
+EXIT=0

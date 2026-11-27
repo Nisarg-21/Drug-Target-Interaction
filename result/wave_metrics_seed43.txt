@@ -1,0 +1,37 @@
+==============================================================================
+protein_cluster wave metrics - seed 43
+==============================================================================
+NOT PRESENT (run absent or unfinished): ligand_only
+
+[within-target average precision]  mean over targets, higher is better
+  arm                    prim/all         prim/veri        seco/all         seco/veri
+  -------------------------------------------------------------------------------------
+  saprot_full       0.5753 (n= 82)   0.5723 (n= 80)   0.6001 (n=117)   0.5964 (n=114)
+  saprot_masked     0.5802 (n= 82)   0.5757 (n= 80)   0.5840 (n=117)   0.5788 (n=114)
+  esm2              0.5721 (n= 82)   0.5675 (n= 80)   0.5822 (n=117)   0.5790 (n=114)
+
+  column key: <eligibility>/<subset>; prim=>=5 pos & >=5 neg, seco=>=3/>=3; all=every eligible target, veri=real 3Di only
+
+[pooled over all test pairs]
+  arm                 AUROC        AP    pairs  targets  pos_rate
+  saprot_full        0.5783    0.5021    10461      693    0.4688
+  saprot_masked      0.4718    0.4425    10461      693    0.4688
+  esm2               0.5339    0.5055    10461      693    0.4688
+
+[paired saprot_full - saprot_masked, per target]
+  set                                   n  mean diff      sem   median  full>mask
+  primary 5/5 / all eligible           82    -0.0048   0.0186  -0.0113    38/82  
+  primary 5/5 / verified-structure     80    -0.0035   0.0187  -0.0113    37/80  
+  secondary 3/3 / all eligible        117    +0.0161   0.0166  +0.0056    60/117 
+  secondary 3/3 / verified-structure  114    +0.0176   0.0168  +0.0056    59/114 
+
+  Wilcoxon signed-rank on primary 5/5/all eligible (n=82): statistic=1573.0, p=0.5525
+  Paired because both arms score the same targets on the same pairs:
+  the unpaired spread is dominated by how hard each target is.
+
+  saprot_full: commit 5c1b1795b, started 2026-11-19 00:23:07
+
+  saprot_masked: commit 5c1b1795b, started 2026-11-19 00:26:07
+
+  esm2: commit 5c1b1795b, started 2026-11-19 00:29:07
+

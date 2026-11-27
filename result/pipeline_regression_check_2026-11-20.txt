@@ -1,0 +1,22 @@
+Pipeline regression check - extract from logs/repro_biosnap_random_esm2.log
+The full log (2.4 MB, per-epoch tqdm output) is not tracked; this is its verdict verbatim.
+
+2026-11-20 16:56:46 UTC  reference: October AUROC 0.9107702107576829 at best epoch 33
+2026-11-20 16:56:46 UTC  commit under test: 5c1b179
+2026-11-20 16:56:46 UTC  waiting for >= 8192 MiB free GPU (shared machine; will not pre-empt)
+2026-11-20 16:56:47 UTC  GPU has 28502 MiB free -> starting (October wall time was 232 min)
+2026-11-20 21:18:13 UTC  finished in 261 min
+2026-11-20 21:18:13 UTC  Test at Best Model of Epoch 33 with test loss 0.6895560696721077  AUROC 0.9107702107576829 AUPRC 0.9087344735496472 Sensitivity 0.8595342063829934 Specificity 0.8309653913184097 Accuracy 0.8452576004286805 Thred_optim 0.5201193690299988 F1 0.8475062791532113 Precision 0.8358103326256192
+2026-11-20 21:18:15 UTC  comparison written to logs/repro_biosnap_random_esm2.log (exit 0)
+
+PIPELINE REGRESSION CHECK: BioSNAP / random / ESM-2 / seed 42
+======================================================================
+  metric                     this run                October
+  AUROC            0.9107702107576829     0.9107702107576829
+  AUPRC            0.9087344735496472     0.9087344735496472
+  F1               0.8475062791532113     0.8475062791532113
+  best epoch                       33                     33
+
+  VERDICT: EXACT MATCH - bit-identical AUROC and the same best epoch.
+  The pipeline is unchanged; the protein_cluster result is a property of the split.
+2026-11-20 21:18:15 UTC  comparison written to logs/repro_biosnap_random_esm2.log (exit 0)

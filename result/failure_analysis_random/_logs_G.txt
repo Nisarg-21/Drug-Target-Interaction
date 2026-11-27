@@ -1,0 +1,29 @@
+VRAM free 31851 MiB / total 32123 MiB
+config matches training log; logged test AUROC 0.867260295301041
+Loading weights:   0%|          | 0/539 [00:00<?, ?it/s]Loading weights: 100%|██████████| 539/539 [00:00<00:00, 6601.73it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 23154.32it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: /home/dmlab/nisarg/CMA-DTI/chemberta_model
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+strict load OK: 716 keys, 0 missing, 0 unexpected
+batch 0/341
+batch 100/341
+batch 200/341
+batch 300/341
+SANITY GATE [G_biosnap_coldprotein_residual]: rescored AUROC 0.867259 vs logged 0.867260 (|diff| 8.79e-07) -> PASS
+id map covers all 4491 drugs and 1963 proteins in train+test
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/G_biosnap_coldprotein_residual/per_pair.csv  rows=5441
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/G_biosnap_coldprotein_residual/proteins.csv  rows=436
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/G_biosnap_coldprotein_residual/drugs.csv  rows=2893
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/G_biosnap_coldprotein_residual/run_meta.json  rows=-
+exit 0

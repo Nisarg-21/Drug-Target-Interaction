@@ -1,0 +1,105 @@
+2026-10-20 19:12:45 queue start: 18 runs, seed 42, git 4faf9fe
+2026-10-20 19:12:45 START biosnap cold_protein saprot_masked -> result/biosnap_cold_protein_saprot_masked/seed42
+2026-10-21 00:13:10 DONE biosnap cold_protein saprot_masked in 300 min
+summary: appended biosnap cold_protein saprot_masked seed42 status=ok auroc=0.8658 best_epoch=53 flags=-
+2026-10-21 00:15:04 SUBSET biosnap cold_protein saprot_masked re-scored on structured proteins
+2026-10-21 00:15:04 START biosnap cold_protein saprot_full -> result/biosnap_cold_protein_saprot_full/seed42
+2026-10-21 05:40:25 DONE biosnap cold_protein saprot_full in 325 min
+summary: appended biosnap cold_protein saprot_full seed42 status=ok auroc=0.8538 best_epoch=88 flags=-
+2026-10-21 05:42:23 SUBSET biosnap cold_protein saprot_full re-scored on structured proteins
+2026-10-21 05:42:23 START bindingdb cold_protein saprot_masked -> result/bindingdb_cold_protein_saprot_masked/seed42
+2026-10-21 16:14:44 DONE bindingdb cold_protein saprot_masked in 632 min
+summary: appended bindingdb cold_protein saprot_masked seed42 status=ok auroc=0.6989 best_epoch=14 flags=-
+2026-10-21 16:17:39 SUBSET bindingdb cold_protein saprot_masked re-scored on structured proteins
+2026-10-21 16:17:39 START bindingdb cold_protein saprot_full -> result/bindingdb_cold_protein_saprot_full/seed42
+2026-10-22 02:36:58 DONE bindingdb cold_protein saprot_full in 619 min
+summary: appended bindingdb cold_protein saprot_full seed42 status=ok auroc=0.6164 best_epoch=61 flags=auroc_far_below_other_arms
+2026-10-22 02:39:33 SUBSET bindingdb cold_protein saprot_full re-scored on structured proteins
+2026-10-22 02:39:33 START biosnap cold_drug saprot_masked -> result/biosnap_cold_drug_saprot_masked/seed42
+2026-10-22 07:55:01 DONE biosnap cold_drug saprot_masked in 315 min
+summary: appended biosnap cold_drug saprot_masked seed42 status=ok auroc=0.8763 best_epoch=16 flags=-
+2026-10-22 07:56:25 SUBSET biosnap cold_drug saprot_masked re-scored on structured proteins
+2026-10-22 07:56:25 START biosnap cold_drug saprot_full -> result/biosnap_cold_drug_saprot_full/seed42
+2026-10-22 14:05:26 DONE biosnap cold_drug saprot_full in 369 min
+summary: appended biosnap cold_drug saprot_full seed42 status=ok auroc=0.8757 best_epoch=4 flags=best_epoch<10
+2026-10-22 14:07:24 SUBSET biosnap cold_drug saprot_full re-scored on structured proteins
+2026-10-22 14:07:24 START bindingdb cold_drug saprot_masked -> result/bindingdb_cold_drug_saprot_masked/seed42
+2026-10-23 00:05:57 DONE bindingdb cold_drug saprot_masked in 598 min
+summary: appended bindingdb cold_drug saprot_masked seed42 status=ok auroc=0.9331 best_epoch=63 flags=-
+2026-10-23 00:09:30 SUBSET bindingdb cold_drug saprot_masked re-scored on structured proteins
+2026-10-23 00:09:30 START bindingdb cold_drug saprot_full -> result/bindingdb_cold_drug_saprot_full/seed42
+2026-10-23 09:50:04 DONE bindingdb cold_drug saprot_full in 580 min
+summary: appended bindingdb cold_drug saprot_full seed42 status=ok auroc=0.9324 best_epoch=87 flags=-
+2026-10-23 09:53:00 SUBSET bindingdb cold_drug saprot_full re-scored on structured proteins
+2026-10-23 09:53:00 START biosnap random saprot_masked -> result/biosnap_random_saprot_masked/seed42
+2026-10-23 14:59:39 DONE biosnap random saprot_masked in 306 min
+summary: appended biosnap random saprot_masked seed42 status=ok auroc=0.9177 best_epoch=72 flags=-
+2026-10-23 15:01:17 SUBSET biosnap random saprot_masked re-scored on structured proteins
+2026-10-23 15:01:17 START biosnap random saprot_full -> result/biosnap_random_saprot_full/seed42
+2026-10-23 20:15:53 DONE biosnap random saprot_full in 314 min
+summary: appended biosnap random saprot_full seed42 status=ok auroc=0.9123 best_epoch=9 flags=best_epoch<10
+2026-10-23 20:17:39 SUBSET biosnap random saprot_full re-scored on structured proteins
+2026-10-23 20:17:39 START bindingdb random saprot_masked -> result/bindingdb_random_saprot_masked/seed42
+2026-10-24 07:45:52 DONE bindingdb random saprot_masked in 688 min
+summary: appended bindingdb random saprot_masked seed42 status=ok auroc=0.9489 best_epoch=93 flags=-
+2026-10-24 07:49:19 SUBSET bindingdb random saprot_masked re-scored on structured proteins
+2026-10-24 07:49:19 START bindingdb random saprot_full -> result/bindingdb_random_saprot_full/seed42
+2026-10-24 17:27:43 DONE bindingdb random saprot_full in 578 min
+summary: appended bindingdb random saprot_full seed42 status=ok auroc=0.9484 best_epoch=70 flags=-
+2026-10-24 17:30:39 SUBSET bindingdb random saprot_full re-scored on structured proteins
+2026-10-24 17:30:39 START biosnap cold_protein esm2 -> result/biosnap_cold_protein_esm2/seed42
+2026-10-24 22:05:37 DONE biosnap cold_protein esm2 in 274 min
+summary: appended biosnap cold_protein esm2 seed42 status=ok auroc=0.8591 best_epoch=76 flags=-
+2026-10-24 22:07:42 SUBSET biosnap cold_protein esm2 re-scored on structured proteins
+2026-10-24 22:07:43 deleted ESM-2 checkpoint result/biosnap_cold_protein_esm2/seed42/best_model.pth
+2026-10-24 22:07:43 START bindingdb cold_protein esm2 -> result/bindingdb_cold_protein_esm2/seed42
+2026-10-25 06:34:03 DONE bindingdb cold_protein esm2 in 506 min
+summary: appended bindingdb cold_protein esm2 seed42 status=ok auroc=0.6810 best_epoch=67 flags=-
+2026-10-25 06:35:57 SUBSET bindingdb cold_protein esm2 re-scored on structured proteins
+2026-10-25 06:35:58 deleted ESM-2 checkpoint result/bindingdb_cold_protein_esm2/seed42/best_model.pth
+2026-10-25 06:35:58 START biosnap cold_drug esm2 -> result/biosnap_cold_drug_esm2/seed42
+2026-10-25 10:39:53 DONE biosnap cold_drug esm2 in 243 min
+summary: appended biosnap cold_drug esm2 seed42 status=ok auroc=0.8732 best_epoch=8 flags=best_epoch<10
+2026-10-25 10:41:04 SUBSET biosnap cold_drug esm2 re-scored on structured proteins
+2026-10-25 10:41:05 deleted ESM-2 checkpoint result/biosnap_cold_drug_esm2/seed42/best_model.pth
+2026-10-25 10:41:05 START bindingdb cold_drug esm2 -> result/bindingdb_cold_drug_esm2/seed42
+2026-10-25 18:23:50 DONE bindingdb cold_drug esm2 in 462 min
+summary: appended bindingdb cold_drug esm2 seed42 status=ok auroc=0.9360 best_epoch=88 flags=-
+2026-10-25 18:26:01 SUBSET bindingdb cold_drug esm2 re-scored on structured proteins
+2026-10-25 18:26:02 deleted ESM-2 checkpoint result/bindingdb_cold_drug_esm2/seed42/best_model.pth
+2026-10-25 18:26:02 START biosnap random esm2 -> result/biosnap_random_esm2/seed42
+2026-10-25 22:26:55 DONE biosnap random esm2 in 240 min
+summary: appended biosnap random esm2 seed42 status=ok auroc=0.9108 best_epoch=33 flags=-
+2026-10-25 22:28:08 SUBSET biosnap random esm2 re-scored on structured proteins
+2026-10-25 22:28:09 deleted ESM-2 checkpoint result/biosnap_random_esm2/seed42/best_model.pth
+2026-10-25 22:28:09 START bindingdb random esm2 -> result/bindingdb_random_esm2/seed42
+2026-10-26 06:04:27 DONE bindingdb random esm2 in 456 min
+summary: appended bindingdb random esm2 seed42 status=ok auroc=0.9482 best_epoch=35 flags=-
+2026-10-26 06:06:34 SUBSET bindingdb random esm2 re-scored on structured proteins
+2026-10-26 06:06:34 deleted ESM-2 checkpoint result/bindingdb_random_esm2/seed42/best_model.pth
+2026-10-26 06:06:34 queue finished
+biosnap    random        esm2_old_premaskfix  2048  79    0.9099  0.9110  0.8422         superseded                                
+biosnap    cold_drug     esm2_old_premaskfix  unknown  8     0.8736  0.8785  0.7877         superseded                                
+biosnap    cold_protein  esm2_old_premaskfix  unknown  14    0.8482  0.8561  0.7728         superseded                                
+bindingdb  random        esm2_old_premaskfix  unknown  52    0.9477  0.9244  0.8705         superseded                                
+bindingdb  cold_drug     esm2_old_premaskfix  unknown                                       crashed                                
+biosnap    cold_protein  saprot_masked   42    53    0.8658  0.8796  0.7906  5.01   ok                                     
+biosnap    cold_protein  saprot_full     42    88    0.8538  0.8741  0.7795  5.42   ok                                     
+bindingdb  cold_protein  saprot_masked   42    14    0.6989  0.6327  0.6614  10.54  ok                                     
+bindingdb  cold_protein  saprot_full     42    61    0.6164  0.5756  0.6045  10.32  ok       auroc_far_below_other_arms    
+biosnap    cold_drug     saprot_masked   42    16    0.8763  0.8766  0.7911  5.26   ok                                     
+biosnap    cold_drug     saprot_full     42    4     0.8757  0.8829  0.7833  6.15   ok       best_epoch<10                 
+bindingdb  cold_drug     saprot_masked   42    63    0.9331  0.8925  0.8479  9.98   ok                                     
+bindingdb  cold_drug     saprot_full     42    87    0.9324  0.9003  0.8435  9.68   ok                                     
+biosnap    random        saprot_masked   42    72    0.9177  0.9202  0.8471  5.11   ok                                     
+biosnap    random        saprot_full     42    9     0.9123  0.9119  0.8383  5.24   ok       best_epoch<10                 
+bindingdb  random        saprot_masked   42    93    0.9489  0.9330  0.8694  11.47  ok                                     
+bindingdb  random        saprot_full     42    70    0.9484  0.9296  0.8647  9.64   ok                                     
+biosnap    cold_protein  esm2            42    76    0.8591  0.8738  0.7912  4.58   ok                                     
+bindingdb  cold_protein  esm2            42    67    0.6810  0.6030  0.6449  8.44   ok                                     
+biosnap    cold_drug     esm2            42    8     0.8732  0.8808  0.7854  4.07   ok       best_epoch<10                 
+bindingdb  cold_drug     esm2            42    88    0.9360  0.9095  0.8549  7.71   ok                                     
+biosnap    random        esm2            42    33    0.9108  0.9087  0.8475  4.01   ok                                     
+bindingdb  random        esm2            42    35    0.9482  0.9248  0.8718  7.61   ok                                     
+
+23 rows, 4 flagged

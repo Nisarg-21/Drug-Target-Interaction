@@ -1,0 +1,30 @@
+VRAM free 25980 MiB / total 32123 MiB
+STRUCTURE COVERAGE [C_biosnap_esmif1] test: total 1822  esmif1 1769  esm2_fallback 53
+STRUCTURE COVERAGE [C_biosnap_esmif1] train: total 2173  esmif1 2112  esm2_fallback 61
+config matches training log; logged test AUROC 0.9158735082709597
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 25458.97it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: /home/dmlab/nisarg/CMA-DTI/chemberta_model
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+strict load OK: 176 keys, 0 missing, 0 unexpected
+batch 0/344
+batch 100/344
+batch 200/344
+batch 300/344
+SANITY GATE [C_biosnap_esmif1]: rescored AUROC 0.915877 vs logged 0.915874 (|diff| 3.58e-06) -> PASS
+id map covers all 4486 drugs and 2180 proteins in train+test
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/C_biosnap_esmif1/per_pair.csv  rows=5493
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/C_biosnap_esmif1/proteins.csv  rows=1822
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/C_biosnap_esmif1/drugs.csv  rows=2913
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/C_biosnap_esmif1/run_meta.json  rows=-
+exit 0

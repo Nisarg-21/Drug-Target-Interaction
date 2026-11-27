@@ -1,0 +1,167 @@
+{
+  "arm": "G_biosnap_coldprotein_residual",
+  "dataset": "biosnap",
+  "split": "cold_protein",
+  "generated": "2026-10-23T20:18:58",
+  "checkpoint_path": "/home/dmlab/nisarg/CMA-DTI/result/residual_biosnap_cold_protein/best_model.pth",
+  "checkpoint_sha256": "6314016942b8f83c398df7ece09766b79b91fae93fdfc3c3b8ad88a055a8f6d1",
+  "checkpoint_keys": 716,
+  "strict_load": {
+    "strict": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "source_code": {
+    "branch": "ablation-residual-v2",
+    "commit": "6ad3640",
+    "exported_to": "/home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/_src/ablation-residual-v2",
+    "method": "git archive"
+  },
+  "training_log": "/home/dmlab/nisarg/CMA-DTI/logs/residual_biosnap_cold_protein.log",
+  "config_dump": {
+    "DRUG": {
+      "NODE_IN_FEATS": 75,
+      "PADDING": true,
+      "HIDDEN_LAYERS": [
+        128,
+        128,
+        1280
+      ],
+      "NODE_IN_EMBEDDING": 128,
+      "MAX_NODES": 290
+    },
+    "PROTEIN": {
+      "NUM_FILTERS": [
+        128,
+        128,
+        128
+      ],
+      "KERNEL_SIZE": [
+        3,
+        6,
+        9
+      ],
+      "EMBEDDING_DIM": 128,
+      "PADDING": true,
+      "ESM_FEATURE_DIM": 1280
+    },
+    "BCN": {
+      "HEADS": 8,
+      "DROPOUT": 0.2
+    },
+    "DECODER": {
+      "NAME": "MLP",
+      "IN_DIM": 1280,
+      "HIDDEN_DIM": 512,
+      "OUT_DIM": 128,
+      "BINARY": 1
+    },
+    "SOLVER": {
+      "MAX_EPOCH": 100,
+      "BATCH_SIZE": 64,
+      "NUM_WORKERS": 0,
+      "LR": 5e-05,
+      "DA_LR": 0.001,
+      "SEED": 42,
+      "USE_CACHE": true
+    },
+    "ABLATION": {
+      "FUSION_RESIDUAL": true
+    },
+    "RESULT": {
+      "OUTPUT_DIR": "./result",
+      "SAVE_MODEL": false
+    },
+    "DA": {
+      "TASK": false,
+      "METHOD": "CDAN",
+      "USE": false,
+      "INIT_EPOCH": 10,
+      "LAMB_DA": 1,
+      "RANDOM_LAYER": false,
+      "ORIGINAL_RANDOM": false,
+      "RANDOM_DIM": 256,
+      "USE_ENTROPY": true
+    },
+    "COMET": {
+      "WORKSPACE": "pz-white",
+      "PROJECT_NAME": "CMA_Vanilla",
+      "USE": false,
+      "TAG": "Non_DA"
+    }
+  },
+  "config_matches_training_log": true,
+  "ablation_flags": {
+    "FUSION_RESIDUAL": true
+  },
+  "model_has_fusion_residual": true,
+  "protein_use_3d": false,
+  "protein_encoder": "ESM-2 650M (facebook/esm2_t33_650M_UR50D), 1280-dim, cached features",
+  "chemberta_path": "/home/dmlab/nisarg/CMA-DTI/chemberta_model",
+  "seed": 42,
+  "batch_size": 16,
+  "model_eval": true,
+  "no_grad": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.12.0.dev20260408+cu128",
+    "dgl": "2.5.0+cu124",
+    "dgllife": "0.3.2",
+    "transformers": "5.16.1",
+    "sklearn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell"
+  },
+  "vram": {
+    "cap_mib": 10240,
+    "cap_fraction": 0.31877843109023624,
+    "total_mib": 32123,
+    "free_at_start_mib": 31851,
+    "peak_allocated_mib": 3396,
+    "peak_reserved_mib": 3590
+  },
+  "embedding_cache": {
+    "shared_dirs_read_only": [
+      "/home/dmlab/nisarg/CMA-DTI/cache/chemberta",
+      "/home/dmlab/nisarg/CMA-DTI/cache/esm"
+    ],
+    "private_dir": "/home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/_cache",
+    "stats_per_lookup": {
+      "chemberta": {
+        "shared_hits": 5441,
+        "private_hits": 0,
+        "computed": 0
+      },
+      "esm": {
+        "shared_hits": 5441,
+        "private_hits": 0,
+        "computed": 0
+      }
+    }
+  },
+  "dataset_files_md5": {
+    "train": "1902077d31d7525ecf7e32d5c7868d25",
+    "val": "e66e7f090b848cc7e5aab22315d11161",
+    "test": "79b602874489f61c952e34e61d6ca7b4"
+  },
+  "sanity_gate": {
+    "rescored_test_auroc": 0.86725941679896,
+    "logged_test_auroc": 0.867260295301041,
+    "abs_diff": 8.785020809698452e-07,
+    "match_4dp": true
+  },
+  "notes": "logit = model forward output; prob = sigmoid(logit). No calibration, no transform, no threshold.",
+  "structure_coverage": null,
+  "esmif1_proteins_without_alphafold_structure": null,
+  "row_counts": {
+    "per_pair": 5441,
+    "proteins": 436,
+    "drugs": 2893,
+    "test_pairs_in_split": 5441,
+    "train_pairs_in_split": 19587
+  },
+  "id_scheme": "reused result/failure_analysis/ids_*.csv (D####/P####)",
+  "train_counts_source": "this arm's datasets/biosnap/cold_protein/train.csv only (val excluded)"
+}

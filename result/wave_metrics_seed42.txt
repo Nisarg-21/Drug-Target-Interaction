@@ -1,0 +1,40 @@
+==============================================================================
+protein_cluster wave metrics - seed 42
+==============================================================================
+
+[within-target average precision]  mean over targets, higher is better
+  arm                    prim/all         prim/veri        seco/all         seco/veri
+  -------------------------------------------------------------------------------------
+  saprot_full       0.5679 (n= 82)   0.5620 (n= 80)   0.5989 (n=117)   0.5934 (n=114)
+  saprot_masked     0.5795 (n= 82)   0.5757 (n= 80)   0.5888 (n=117)   0.5832 (n=114)
+  esm2              0.5933 (n= 82)   0.5911 (n= 80)   0.5923 (n=117)   0.5888 (n=114)
+  ligand_only       0.5538 (n= 82)   0.5469 (n= 80)   0.5793 (n=117)   0.5714 (n=114)
+
+  column key: <eligibility>/<subset>; prim=>=5 pos & >=5 neg, seco=>=3/>=3; all=every eligible target, veri=real 3Di only
+
+[pooled over all test pairs]
+  arm                 AUROC        AP    pairs  targets  pos_rate
+  saprot_full        0.5183    0.4711    10461      693    0.4688
+  saprot_masked      0.5868    0.5090    10461      693    0.4688
+  esm2               0.5830    0.5086    10461      693    0.4688
+  ligand_only        0.4062    0.4429    10461      693    0.4688
+
+[paired saprot_full - saprot_masked, per target]
+  set                                   n  mean diff      sem   median  full>mask
+  primary 5/5 / all eligible           82    -0.0116   0.0166  -0.0190    38/82  
+  primary 5/5 / verified-structure     80    -0.0137   0.0169  -0.0221    36/80  
+  secondary 3/3 / all eligible        117    +0.0101   0.0191  +0.0044    59/117 
+  secondary 3/3 / verified-structure  114    +0.0102   0.0196  +0.0022    57/114 
+
+  Wilcoxon signed-rank on primary 5/5/all eligible (n=82): statistic=1536.0, p=0.4442
+  Paired because both arms score the same targets on the same pairs:
+  the unpaired spread is dominated by how hard each target is.
+
+  saprot_full: commit 5c1b1795b, started 2026-11-18 13:02:04
+
+  saprot_masked: commit 5c1b1795b, started 2026-11-18 13:05:04
+
+  esm2: commit 5c1b1795b, started 2026-11-18 13:08:04
+
+  ligand_only: commit 5c1b1795b, started 2026-11-19 21:59:05
+

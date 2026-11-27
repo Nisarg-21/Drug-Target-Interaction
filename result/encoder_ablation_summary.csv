@@ -1,0 +1,24 @@
+dataset,split,arm,seed,best_epoch,auroc,auprc,f1,runtime_h,status,flags,note
+biosnap,random,esm2_old_premaskfix,2048,79,0.9099,0.9110,0.8422,,superseded,,pre-mask-fix code (before f2f3173) and pre-seed-fix; NOT comparable - superseded by the esm2 seed42 rerun; seed 2048 per its log; current-code re-score of this checkpoint gives AUROC 0.797
+biosnap,cold_drug,esm2_old_premaskfix,unknown,8,0.8736,0.8785,0.7877,,superseded,,pre-mask-fix code (before f2f3173) and pre-seed-fix; NOT comparable - superseded by the esm2 seed42 rerun; seed not logged
+biosnap,cold_protein,esm2_old_premaskfix,unknown,14,0.8482,0.8561,0.7728,,superseded,,pre-mask-fix code (before f2f3173) and pre-seed-fix; NOT comparable - superseded by the esm2 seed42 rerun; seed not logged
+bindingdb,random,esm2_old_premaskfix,unknown,52,0.9477,0.9244,0.8705,,superseded,,pre-mask-fix code (before f2f3173); NOT comparable - superseded by the esm2 seed42 rerun; started after the seed fix but seed not logged
+bindingdb,cold_drug,esm2_old_premaskfix,unknown,,,,,,crashed,,pre-mask-fix code (before f2f3173); NOT comparable - superseded by the esm2 seed42 rerun; old run never finished (checkpoint only)
+biosnap,cold_protein,saprot_masked,42,53,0.8658,0.8796,0.7906,5.01,ok,,
+biosnap,cold_protein,saprot_full,42,88,0.8538,0.8741,0.7795,5.42,ok,,
+bindingdb,cold_protein,saprot_masked,42,14,0.6989,0.6327,0.6614,10.54,ok,,
+bindingdb,cold_protein,saprot_full,42,61,0.6164,0.5756,0.6045,10.32,ok,auroc_far_below_other_arms,
+biosnap,cold_drug,saprot_masked,42,16,0.8763,0.8766,0.7911,5.26,ok,,
+biosnap,cold_drug,saprot_full,42,4,0.8757,0.8829,0.7833,6.15,ok,best_epoch<10,
+bindingdb,cold_drug,saprot_masked,42,63,0.9331,0.8925,0.8479,9.98,ok,,
+bindingdb,cold_drug,saprot_full,42,87,0.9324,0.9003,0.8435,9.68,ok,,
+biosnap,random,saprot_masked,42,72,0.9177,0.9202,0.8471,5.11,ok,,
+biosnap,random,saprot_full,42,9,0.9123,0.9119,0.8383,5.24,ok,best_epoch<10,
+bindingdb,random,saprot_masked,42,93,0.9489,0.9330,0.8694,11.47,ok,,
+bindingdb,random,saprot_full,42,70,0.9484,0.9296,0.8647,9.64,ok,,
+biosnap,cold_protein,esm2,42,76,0.8591,0.8738,0.7912,4.58,ok,,
+bindingdb,cold_protein,esm2,42,67,0.6810,0.6030,0.6449,8.44,ok,,
+biosnap,cold_drug,esm2,42,8,0.8732,0.8808,0.7854,4.07,ok,best_epoch<10,
+bindingdb,cold_drug,esm2,42,88,0.9360,0.9095,0.8549,7.71,ok,,
+biosnap,random,esm2,42,33,0.9108,0.9087,0.8475,4.01,ok,,
+bindingdb,random,esm2,42,35,0.9482,0.9248,0.8718,7.61,ok,,

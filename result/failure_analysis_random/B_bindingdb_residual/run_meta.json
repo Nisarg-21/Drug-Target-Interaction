@@ -1,0 +1,165 @@
+{
+  "arm": "B_bindingdb_residual",
+  "dataset": "bindingdb",
+  "split": "random",
+  "generated": "2026-10-23T19:09:37",
+  "checkpoint_path": "/home/dmlab/nisarg/CMA-DTI/result/residual_bindingdb_random/best_model.pth",
+  "checkpoint_sha256": "012551014d948e622e8effa499236d10381d0125da7fecde150afeb6794edb04",
+  "checkpoint_keys": 716,
+  "strict_load": {
+    "strict": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "source_code": {
+    "branch": "ablation-residual-v2",
+    "commit": "6ad3640",
+    "exported_to": "/home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/_src/ablation-residual-v2",
+    "method": "git archive"
+  },
+  "training_log": "/home/dmlab/nisarg/CMA-DTI/logs/residual_bindingdb_random.log",
+  "config_dump": {
+    "DRUG": {
+      "NODE_IN_FEATS": 75,
+      "PADDING": true,
+      "HIDDEN_LAYERS": [
+        128,
+        128,
+        1280
+      ],
+      "NODE_IN_EMBEDDING": 128,
+      "MAX_NODES": 290
+    },
+    "PROTEIN": {
+      "NUM_FILTERS": [
+        128,
+        128,
+        128
+      ],
+      "KERNEL_SIZE": [
+        3,
+        6,
+        9
+      ],
+      "EMBEDDING_DIM": 128,
+      "PADDING": true,
+      "ESM_FEATURE_DIM": 1280
+    },
+    "BCN": {
+      "HEADS": 8,
+      "DROPOUT": 0.2
+    },
+    "DECODER": {
+      "NAME": "MLP",
+      "IN_DIM": 1280,
+      "HIDDEN_DIM": 512,
+      "OUT_DIM": 128,
+      "BINARY": 1
+    },
+    "SOLVER": {
+      "MAX_EPOCH": 100,
+      "BATCH_SIZE": 64,
+      "NUM_WORKERS": 0,
+      "LR": 5e-05,
+      "DA_LR": 0.001,
+      "SEED": 42,
+      "USE_CACHE": true
+    },
+    "ABLATION": {
+      "FUSION_RESIDUAL": true
+    },
+    "RESULT": {
+      "OUTPUT_DIR": "./result",
+      "SAVE_MODEL": false
+    },
+    "DA": {
+      "TASK": false,
+      "METHOD": "CDAN",
+      "USE": false,
+      "INIT_EPOCH": 10,
+      "LAMB_DA": 1,
+      "RANDOM_LAYER": false,
+      "ORIGINAL_RANDOM": false,
+      "RANDOM_DIM": 256,
+      "USE_ENTROPY": true
+    },
+    "COMET": {
+      "WORKSPACE": "pz-white",
+      "PROJECT_NAME": "CMA_Vanilla",
+      "USE": false,
+      "TAG": "Non_DA"
+    }
+  },
+  "config_matches_training_log": true,
+  "ablation_flags": {
+    "FUSION_RESIDUAL": true
+  },
+  "model_use_fusion_residual": true,
+  "protein_encoder": "ESM-2 650M (facebook/esm2_t33_650M_UR50D), 1280-dim, cached features",
+  "chemberta_path": "/home/dmlab/nisarg/CMA-DTI/chemberta_model",
+  "seed": 42,
+  "batch_size": 16,
+  "model_eval": true,
+  "no_grad": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.12.0.dev20260408+cu128",
+    "dgl": "2.5.0+cu124",
+    "dgllife": "0.3.2",
+    "transformers": "5.16.1",
+    "sklearn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell"
+  },
+  "vram": {
+    "cap_mib": 10240,
+    "cap_fraction": 0.31877843109023624,
+    "total_mib": 32123,
+    "free_at_start_mib": 25980,
+    "peak_allocated_mib": 3386,
+    "peak_reserved_mib": 3524
+  },
+  "embedding_cache": {
+    "shared_dirs_read_only": [
+      "/home/dmlab/nisarg/CMA-DTI/cache/esm",
+      "/home/dmlab/nisarg/CMA-DTI/cache/chemberta"
+    ],
+    "private_dir": "/home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/_cache",
+    "stats_per_lookup": {
+      "esm": {
+        "shared_hits": 9840,
+        "private_hits": 0,
+        "computed": 0
+      },
+      "chemberta": {
+        "shared_hits": 9840,
+        "private_hits": 0,
+        "computed": 0
+      }
+    }
+  },
+  "dataset_files_md5": {
+    "train": "ed42c091d545cbf179557a7d401a2efb",
+    "val": "25e94610e1301333100f2be2ccbbd41a",
+    "test": "470a44796a54cc35db9415593682868c"
+  },
+  "sanity_gate": {
+    "rescored_test_auroc": 0.9597601542807354,
+    "logged_test_auroc": 0.9597536197753969,
+    "abs_diff": 6.534505338495755e-06,
+    "match_4dp": true
+  },
+  "esmif1_proteins_without_alphafold_structure": null,
+  "notes": "Not an ESM-IF1 arm; field not applicable. logit = model forward output; prob = sigmoid(logit). No calibration, no transform, no threshold.",
+  "row_counts": {
+    "per_pair": 9840,
+    "proteins": 1441,
+    "drugs": 6951,
+    "test_pairs_in_split": 9840,
+    "train_pairs_in_split": 34439
+  },
+  "id_scheme": "new BDD#####/BDP##### assigned in sorted string order over train+val+test",
+  "train_counts_source": "this arm's datasets/<dataset>/random/train.csv only (val excluded)"
+}

@@ -1,0 +1,37 @@
+VRAM free 25980 MiB / total 32123 MiB
+config matches training log; logged test AUROC 0.9597536197753969
+Loading weights:   0%|          | 0/539 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 121/539 [00:00<00:00, 1209.74it/s]Loading weights: 100%|██████████| 539/539 [00:00<00:00, 4198.31it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 26054.72it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: /home/dmlab/nisarg/CMA-DTI/chemberta_model
+Key                       | Status     |  | 
+--------------------------+------------+--+-
+lm_head.dense.bias        | UNEXPECTED |  | 
+lm_head.dense.weight      | UNEXPECTED |  | 
+lm_head.decoder.weight    | UNEXPECTED |  | 
+lm_head.layer_norm.weight | UNEXPECTED |  | 
+lm_head.bias              | UNEXPECTED |  | 
+lm_head.layer_norm.bias   | UNEXPECTED |  | 
+lm_head.decoder.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+strict load OK: 716 keys, 0 missing, 0 unexpected
+batch 0/615
+batch 50/615
+batch 100/615
+batch 150/615
+batch 200/615
+batch 250/615
+batch 300/615
+batch 350/615
+batch 400/615
+batch 450/615
+batch 500/615
+batch 550/615
+batch 600/615
+SANITY GATE: rescored AUROC 0.959760 vs logged 0.959754 (|diff| 6.53e-06) -> PASS
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/B_bindingdb_residual/per_pair.csv  rows=9840
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/B_bindingdb_residual/proteins.csv  rows=1441
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/B_bindingdb_residual/drugs.csv  rows=6951
+WROTE /home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/B_bindingdb_residual/run_meta.json  rows=-
+exit 0

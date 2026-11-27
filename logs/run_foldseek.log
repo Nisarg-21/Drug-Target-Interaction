@@ -1,0 +1,58 @@
+sequences: 4015  usable: 3691 (recovered 93)  fallback: 324
+pLDDT masking: off (raw 3Di)
+[foldseek] 3691 usable + 324 fallback, 0 already done, 4015 to do
+  [foldseek 100/4015] with_structure=94 demoted=1
+  [foldseek 200/4015] with_structure=188 demoted=2
+  [foldseek 300/4015] with_structure=279 demoted=2
+  [foldseek 400/4015] with_structure=370 demoted=2
+  [foldseek 500/4015] with_structure=460 demoted=2
+  [foldseek 600/4015] with_structure=551 demoted=4
+  [foldseek 700/4015] with_structure=637 demoted=5
+  [foldseek 800/4015] with_structure=730 demoted=7
+  [foldseek 900/4015] with_structure=821 demoted=11
+  [foldseek 1000/4015] with_structure=911 demoted=11
+  [foldseek 1100/4015] with_structure=1000 demoted=11
+  [foldseek 1200/4015] with_structure=1094 demoted=11
+  [foldseek 1300/4015] with_structure=1187 demoted=11
+  [foldseek 1400/4015] with_structure=1278 demoted=12
+  [foldseek 1500/4015] with_structure=1367 demoted=13
+  [foldseek 1600/4015] with_structure=1455 demoted=13
+  [foldseek 1700/4015] with_structure=1542 demoted=15
+  [foldseek 1800/4015] with_structure=1635 demoted=16
+  [foldseek 1900/4015] with_structure=1727 demoted=16
+  [foldseek 2000/4015] with_structure=1817 demoted=18
+  [foldseek 2100/4015] with_structure=1910 demoted=20
+  [foldseek 2200/4015] with_structure=2002 demoted=20
+  [foldseek 2300/4015] with_structure=2095 demoted=21
+  [foldseek 2400/4015] with_structure=2187 demoted=24
+  [foldseek 2500/4015] with_structure=2278 demoted=25
+  [foldseek 2600/4015] with_structure=2370 demoted=26
+  [foldseek 2700/4015] with_structure=2461 demoted=28
+  [foldseek 2800/4015] with_structure=2547 demoted=30
+  [foldseek 2900/4015] with_structure=2637 demoted=31
+  [foldseek 3000/4015] with_structure=2730 demoted=32
+  [foldseek 3100/4015] with_structure=2818 demoted=34
+  [foldseek 3200/4015] with_structure=2906 demoted=36
+  [foldseek 3300/4015] with_structure=2997 demoted=36
+  [foldseek 3400/4015] with_structure=3094 demoted=38
+  [foldseek 3500/4015] with_structure=3177 demoted=38
+  [foldseek 3600/4015] with_structure=3268 demoted=39
+  [foldseek 3700/4015] with_structure=3362 demoted=40
+  [foldseek 3800/4015] with_structure=3454 demoted=40
+  [foldseek 3900/4015] with_structure=3544 demoted=42
+  [foldseek 4000/4015] with_structure=3634 demoted=43
+  [foldseek 4015/4015] with_structure=3648 demoted=43
+
+Foldseek / SaProt sequence report
+========================================================================
+generated: 2026-10-20 07:42:29
+pLDDT mask threshold: off (raw 3Di)
+
+  proteins total            : 4015
+  with real 3Di             : 3648
+  sequence-only (all '#')   : 367
+
+  demoted - residue mismatch        : 43
+sequences -> /home/dmlab/nisarg/CMA-DTI/cache/saprot_sequences.json
+report    -> /home/dmlab/nisarg/CMA-DTI/cache/saprot_sequences_report.txt
+EXIT=0

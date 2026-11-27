@@ -1,0 +1,19 @@
+first-pass usable with residue mismatch: 55
+resuming: 460 records in /home/dmlab/nisarg/CMA-DTI/alphafold_recovered/recovery_map.json
+targets: 460   to process this run: 1 {'no_structure': 1}
+older AFDB model versions served: False (probe HTTP 404)
+  [1/1] 9c5c12e737 no_structure           -> recovered (P03468, uniparc_active)
+
+this run:
+  no_structure           recovered=1
+all records so far:
+  unmapped               no_candidates=184  no_match=21  recovered=19
+  no_structure           no_match=53  recovered=9
+  model_length_mismatch  near_miss=25  no_match=22  recovered=33
+  shared_accession       near_miss=7  recovered=20
+  residue_mismatch       near_miss=43  recovered=12
+  skipped_short          skipped_short=12
+recovered by match_type: {'inactive': 19, 'other_species': 17, 'active': 40, 'shared_group': 17}
+
+first-pass exact usable 3555 + recovered 93 = 3648 / 4015
+EXIT=0

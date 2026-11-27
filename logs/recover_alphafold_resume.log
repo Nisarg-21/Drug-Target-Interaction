@@ -1,0 +1,85 @@
+first-pass usable with residue mismatch: 55
+resuming: 405 records in /home/dmlab/nisarg/CMA-DTI/alphafold_recovered/recovery_map.json
+targets: 460   to process this run: 65 {'residue_mismatch': 55, 'no_structure': 3, 'model_length_mismatch': 7}
+older AFDB model versions served: False (probe HTTP 404)
+  [1/65] 03c7501b9d residue_mismatch       -> near_miss (best O08565 id=0.9943)
+  [2/65] 0b5aaf0675 residue_mismatch       -> near_miss (best P33261 id=0.998)
+  [3/65] 21686c0ce4 residue_mismatch       -> near_miss (best P28335 id=0.9978)
+  [4/65] 23266c9dca residue_mismatch       -> near_miss (best P11586 id=0.9989)
+  [5/65] 2b617ec542 residue_mismatch       -> recovered (Q15661, uniparc_active)
+  [6/65] 2b63c2ae8c residue_mismatch       -> near_miss (best P12104 id=0.9924)
+  [7/65] 2c671bfdbf residue_mismatch       -> near_miss (best Q9NRR2 id=0.9938)
+  [8/65] 301a062fdf residue_mismatch       -> near_miss (best P03952 id=0.9984)
+  [9/65] 3117d5d8a3 residue_mismatch       -> recovered (A0A2I3HZ96, uniparc_active)
+  [10/65] 313e792593 residue_mismatch       -> recovered (A0A024RAJ6, uniparc_active)
+  [11/65] 319f2b92a6 residue_mismatch       -> near_miss (best O94956 id=0.9986)
+  [12/65] 31f321e211 residue_mismatch       -> near_miss (best P50578 id=0.9938)
+  [13/65] 32a35601b8 residue_mismatch       -> near_miss (best Q8NBQ5 id=0.9967)
+  [14/65] 375b8d7d50 residue_mismatch       -> near_miss (best P18433 id=0.9888)
+  [15/65] 3f2d86c5e8 residue_mismatch       -> recovered (A0A8H6F3H0, uniparc_inactive)
+  [16/65] 5567f44200 residue_mismatch       -> near_miss (best P05622 id=0.9991)
+  [17/65] 59ab3eac62 residue_mismatch       -> near_miss (best Q9Y337 id=0.9966)
+  [18/65] 5e7315600f no_structure           -> recovered (G9I247, uniparc_active)
+  [19/65] 67460a3a6b residue_mismatch       -> near_miss (best P31213 id=0.9961)
+  [20/65] 691ec784d7 residue_mismatch       -> near_miss (best P20823 id=0.9984)
+  [21/65] 6f5303472c residue_mismatch       -> near_miss (best P00749 id=0.9977)
+  [22/65] 78c530b815 residue_mismatch       -> near_miss (best P26433 id=0.9976)
+  [23/65] 798af0176c residue_mismatch       -> near_miss (best Q16602 id=0.9978)
+  [24/65] 7b77dcea7b residue_mismatch       -> recovered (P61587, uniparc_active)
+  [25/65] 7ec87b317c residue_mismatch       -> near_miss (best P02452 id=0.9993)
+  [26/65] 82df9fa218 residue_mismatch       -> near_miss (best P30837 id=0.9981)
+  [27/65] 8ea49a2309 residue_mismatch       -> near_miss (best Q9NZ20 id=0.998)
+  [28/65] 92aef4daa0 residue_mismatch       -> near_miss (best P32754 id=0.9975)
+  [29/65] 93a4918178 residue_mismatch       -> near_miss (best P43026 id=0.998)
+  [30/65] 9559d4e8c7 residue_mismatch       -> near_miss (best P27448 id=0.9987)
+  [31/65] 99a4b6e0cd residue_mismatch       -> near_miss (best Q9Y4K4 id=0.9988)
+  [32/65] 9c5c12e737 no_structure           -> error
+  [33/65] a18dabcce4 residue_mismatch       -> near_miss (best P47806 id=0.9982)
+  [34/65] a510eadb0d model_length_mismatch  -> no_match (best P04585 id=0.4829)
+  [35/65] a68e26905b residue_mismatch       -> near_miss (best P23945 id=0.9986)
+  [36/65] a782af7e1e model_length_mismatch  -> no_match (best P0C6X7 id=0.0901)
+  [37/65] a81eec5203 model_length_mismatch  -> no_match (best Q81258 id=0.2155)
+  [38/65] a91f364683 residue_mismatch       -> recovered (A4Z6T9, uniparc_active)
+  [39/65] a993acc01a residue_mismatch       -> near_miss (best P11509 id=0.998)
+  [40/65] aa19655fee residue_mismatch       -> recovered (V9HWF6, uniparc_active)
+  [41/65] ac2b41e01c residue_mismatch       -> near_miss (best P16109 id=0.9988)
+  [42/65] add0bbc3c4 residue_mismatch       -> near_miss (best P06731 id=0.9986)
+  [43/65] b11c11d106 model_length_mismatch  -> recovered (P03234, uniparc_active)
+  [44/65] b5594d535d model_length_mismatch  -> no_match (best P03300 id=0.4364)
+  [45/65] b7f85dca97 residue_mismatch       -> near_miss (best P05107 id=0.9987)
+  [46/65] bb85989422 residue_mismatch       -> near_miss (best Q9Y6F1-2 id=0.9981)
+  [47/65] c2724ca721 residue_mismatch       -> recovered (X5D7N2, uniparc_active)
+  [48/65] c2724e3057 residue_mismatch       -> near_miss (best P35462 id=0.9975)
+  [49/65] c500693d89 model_length_mismatch  -> no_match (best P06935 id=0.3857)
+  [50/65] c6029bea22 residue_mismatch       -> near_miss (best Q6RI86 id=0.9991)
+  [51/65] c718a6bcd0 residue_mismatch       -> recovered (A0A384ME65, uniparc_active)
+  [52/65] c7b3c2a287 residue_mismatch       -> near_miss (best P03070 id=0.9972)
+  [53/65] c81e0b8538 residue_mismatch       -> near_miss (best Q00532 id=0.9972)
+  [54/65] ceb5d9a673 model_length_mismatch  -> no_match (best Q69422 id=0.2179)
+  [55/65] d571c36df8 residue_mismatch       -> near_miss (best Q9UHI7 id=0.9983)
+  [56/65] d5b9a4a6a8 residue_mismatch       -> near_miss (best Q14654 id=0.9949)
+  [57/65] e4c09b3a12 residue_mismatch       -> near_miss (best Q9ULI0 id=0.9993)
+  [58/65] e7619fa282 residue_mismatch       -> near_miss (best P08588 id=0.9979)
+  [59/65] e81c2102df no_structure           -> recovered (G8HBG2, uniparc_active)
+  [60/65] ead54aa8a6 residue_mismatch       -> recovered (P61585, uniparc_active)
+  [61/65] f26c1f3669 residue_mismatch       -> near_miss (best P16116 id=0.9968)
+  [62/65] f36759d95a residue_mismatch       -> near_miss (best P56817-4 id=0.9977)
+  [63/65] fb8a9d26f1 residue_mismatch       -> recovered (A0A4W2E9J8, uniparc_active)
+  [64/65] fcab8910ee residue_mismatch       -> near_miss (best Q9UN88 id=0.9984)
+  [65/65] fd362a797e residue_mismatch       -> recovered (G2HFJ0, uniparc_active)
+
+this run:
+  no_structure           error=1  recovered=2
+  model_length_mismatch  no_match=6  recovered=1
+  residue_mismatch       near_miss=43  recovered=12
+all records so far:
+  unmapped               no_candidates=184  no_match=21  recovered=19
+  no_structure           error=1  no_match=53  recovered=8
+  model_length_mismatch  near_miss=25  no_match=22  recovered=33
+  shared_accession       near_miss=7  recovered=20
+  residue_mismatch       near_miss=43  recovered=12
+  skipped_short          skipped_short=12
+recovered by match_type: {'inactive': 19, 'other_species': 16, 'active': 40, 'shared_group': 17}
+
+first-pass exact usable 3555 + recovered 92 = 3647 / 4015
+EXIT=0

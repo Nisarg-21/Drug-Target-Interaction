@@ -1,0 +1,424 @@
+fallback sequences: 405   to process this run: 405 {'unmapped': 224, 'no_structure': 62, 'model_length_mismatch': 80, 'shared_accession': 27, 'skipped_short': 12}
+older AFDB model versions served: False (probe HTTP 404)
+  [1/405] 0172e0eced unmapped               -> no_candidates
+  [2/405] 01a13eeb11 unmapped               -> no_candidates
+  [3/405] 01a2366a81 unmapped               -> recovered (Q95WR6, uniparc_inactive)
+  [4/405] 02c26b927b no_structure           -> no_match
+  [5/405] 04e5dd456e no_structure           -> no_match
+  [6/405] 053c751548 model_length_mismatch  -> recovered (G3QT70, uniparc_active)
+  [7/405] 0566ca43dd no_structure           -> no_match
+  [8/405] 0659b79420 model_length_mismatch  -> recovered (P36639-1, uniparc_active)
+  [9/405] 06976c261a shared_accession       -> recovered (P61169, uniparc_active)
+  [10/405] 0812f69f8a no_structure           -> no_match
+  [11/405] 082b862ed9 unmapped               -> no_candidates
+  [12/405] 0969c4277d model_length_mismatch  -> no_match (best P13611 id=0.7094)
+  [13/405] 09f453c1d3 model_length_mismatch  -> no_match (best P49761 id=0.768)
+  [14/405] 0aff214e2a unmapped               -> no_candidates
+  [15/405] 0c7ece2f64 model_length_mismatch  -> recovered (P11308-3, uniparc_active)
+  [16/405] 0c80ba8633 unmapped               -> no_candidates
+  [17/405] 0c86cb0c30 unmapped               -> no_candidates
+  [18/405] 0cb07eee97 unmapped               -> no_match
+  [19/405] 0cb5be5a2b unmapped               -> no_candidates
+  [20/405] 0e3fc2ac11 unmapped               -> no_candidates
+  [21/405] 0e943d7bff unmapped               -> no_candidates
+  [22/405] 0ea9055c0c no_structure           -> no_match
+  [23/405] 10ee25f0d2 unmapped               -> recovered (P08581-2, uniparc_active)
+  [24/405] 115698fba5 unmapped               -> no_candidates
+  [25/405] 11d55f38f4 unmapped               -> no_candidates
+  [26/405] 12b1ce91bc unmapped               -> no_candidates
+  [27/405] 1343195616 unmapped               -> no_candidates
+  [28/405] 137135fb76 unmapped               -> recovered (Q7M3D2, uniparc_inactive)
+  [29/405] 13c0a88513 unmapped               -> no_match
+  [30/405] 1401e28b3c unmapped               -> no_candidates
+  [31/405] 1465bbfc27 no_structure           -> no_match
+  [32/405] 1563e32928 unmapped               -> no_candidates
+  [33/405] 1565541471 unmapped               -> no_candidates
+  [34/405] 15692f962b model_length_mismatch  -> recovered (P0CP75, uniparc_active)
+  [35/405] 15a5c39365 model_length_mismatch  -> near_miss (best P97639 id=0.9806)
+  [36/405] 167e60483d unmapped               -> recovered (Q9LGC6, uniparc_inactive)
+  [37/405] 175b82777f shared_accession       -> recovered (Q9Y468, existing_first_pass_file)
+  [38/405] 1846330e11 model_length_mismatch  -> near_miss (best P23109 id=0.9577)
+  [39/405] 18bf162a20 unmapped               -> no_match
+  [40/405] 19ebead2a8 unmapped               -> no_candidates
+  [41/405] 19ec5d31d1 unmapped               -> no_candidates
+  [42/405] 19fa144485 shared_accession       -> recovered (P16662, existing_first_pass_file)
+  [43/405] 1a1a09d9e7 no_structure           -> no_match
+  [44/405] 1aba21a7ad unmapped               -> no_candidates
+  [45/405] 1c3b86c789 shared_accession       -> recovered (Q9Y6F1, existing_first_pass_file)
+  [46/405] 1c499068ca no_structure           -> no_match
+  [47/405] 1c6189deae unmapped               -> no_candidates
+  [48/405] 1d027379a9 unmapped               -> no_match
+  [49/405] 1d1cbdc5c0 unmapped               -> no_candidates
+  [50/405] 1d83d43baf no_structure           -> no_match
+  [51/405] 1e9da0b437 model_length_mismatch  -> recovered (Q5NUL3-1, uniparc_active)
+  [52/405] 20335d4a48 no_structure           -> no_match
+  [53/405] 2101ae3cbc no_structure           -> no_match
+  [54/405] 210bae23a5 unmapped               -> no_candidates
+  [55/405] 21d56e4adb skipped_short          -> skipped_short
+  [56/405] 235d6fcf44 no_structure           -> recovered (Q32GM1, uniparc_active)
+  [57/405] 23cfa78a6a unmapped               -> no_match
+  [58/405] 24376d8e9a no_structure           -> no_match
+  [59/405] 2440847f40 no_structure           -> no_match
+  [60/405] 2511d6d889 model_length_mismatch  -> recovered (Q5REA1, uniparc_active)
+  [61/405] 26221077c5 unmapped               -> no_match
+  [62/405] 262ff92e12 unmapped               -> no_candidates
+  [63/405] 26d3cc38c3 model_length_mismatch  -> recovered (P16220-1, uniparc_active)
+  [64/405] 27b07cef3e no_structure           -> no_match
+  [65/405] 2856c202b2 unmapped               -> no_candidates
+  [66/405] 28a55f256d no_structure           -> no_match
+  [67/405] 28fc5ca427 unmapped               -> no_candidates
+  [68/405] 2948df4283 unmapped               -> no_candidates
+  [69/405] 299fb69648 unmapped               -> no_candidates
+  [70/405] 29bdac0945 unmapped               -> no_candidates
+  [71/405] 2a4d7800d0 model_length_mismatch  -> no_match (best O77636 id=0.1333)
+  [72/405] 2ae1d865d2 shared_accession       -> recovered (A0A2R8YG87, uniparc_active)
+  [73/405] 2b546e9eed unmapped               -> no_candidates
+  [74/405] 2b6e50860a unmapped               -> no_candidates
+  [75/405] 2b98413992 unmapped               -> no_candidates
+  [76/405] 2cb6ebc6e5 no_structure           -> no_match
+  [77/405] 2e119b6db8 no_structure           -> no_match
+  [78/405] 2e1c029c17 skipped_short          -> skipped_short
+  [79/405] 2f5a6969e5 unmapped               -> recovered (A0A8D1A8V0, uniparc_inactive)
+  [80/405] 301b2d8076 no_structure           -> no_match
+  [81/405] 303b41cca6 unmapped               -> no_candidates
+  [82/405] 3083c5a899 model_length_mismatch  -> recovered (P34998-1, uniparc_active)
+  [83/405] 317ac18fe3 unmapped               -> no_candidates
+  [84/405] 31f01062c9 unmapped               -> no_candidates
+  [85/405] 347541fa98 no_structure           -> no_match
+  [86/405] 34f0af483d no_structure           -> no_match
+  [87/405] 37c256550d model_length_mismatch  -> no_match (best P08519 id=0.4485)
+  [88/405] 38484d9486 unmapped               -> no_candidates
+  [89/405] 392f463d43 model_length_mismatch  -> recovered (P17544-1, uniparc_active)
+  [90/405] 3983cf3709 unmapped               -> no_candidates
+  [91/405] 398e25f7e0 skipped_short          -> skipped_short
+  [92/405] 3998bab155 shared_accession       -> recovered (P61168, existing_first_pass_file)
+  [93/405] 39ece0bded unmapped               -> no_candidates
+  [94/405] 39f87baa5b model_length_mismatch  -> no_match (best Q14571-2 id=0.067)
+  [95/405] 3a5f4b7afd unmapped               -> no_candidates
+  [96/405] 3ae73b1e40 no_structure           -> no_match
+  [97/405] 3b7b7c0c43 no_structure           -> recovered (Q2TJZ7, uniparc_active)
+  [98/405] 3b9c25eb5f unmapped               -> no_candidates
+  [99/405] 3da850109c unmapped               -> no_match
+  [100/405] 3df74d7795 unmapped               -> no_candidates
+  [101/405] 3e44e572fc unmapped               -> recovered (B0FL73, uniparc_inactive)
+  [102/405] 3f352c007c no_structure           -> no_match
+  [103/405] 3fb0253080 skipped_short          -> skipped_short
+  [104/405] 40192f6e99 unmapped               -> no_candidates
+  [105/405] 406da3eaf4 model_length_mismatch  -> near_miss (best Q28838 id=0.9615)
+  [106/405] 41783c3592 unmapped               -> no_candidates
+  [107/405] 41a1f5c18c model_length_mismatch  -> near_miss (best P49411 id=0.9934)
+  [108/405] 41d2d325f6 unmapped               -> no_candidates
+  [109/405] 42acbd06a2 skipped_short          -> skipped_short
+  [110/405] 43176aff74 unmapped               -> no_candidates
+  [111/405] 446aa751f6 unmapped               -> no_candidates
+  [112/405] 4481a950cc model_length_mismatch  -> recovered (P35398-1, uniparc_active)
+  [113/405] 449278d359 no_structure           -> no_match
+  [114/405] 44baa46a9a shared_accession       -> recovered (P17538, existing_first_pass_file)
+  [115/405] 455d57dd9a unmapped               -> no_candidates
+  [116/405] 4676b80f5f unmapped               -> recovered (Q6KCB6, uniparc_inactive)
+  [117/405] 46c13e1839 unmapped               -> no_candidates
+  [118/405] 4847535822 no_structure           -> no_match
+  [119/405] 48fa06d415 unmapped               -> no_candidates
+  [120/405] 4a1e8645d5 unmapped               -> no_candidates
+  [121/405] 4abb0d3371 model_length_mismatch  -> recovered (Q9Y468-4, uniparc_active)
+  [122/405] 4bd03d3d71 unmapped               -> no_candidates
+  [123/405] 4c39669b30 unmapped               -> no_candidates
+  [124/405] 4d74727016 model_length_mismatch  -> recovered (Q06124-1, uniparc_active)
+  [125/405] 4e54a8c8dc no_structure           -> no_match
+  [126/405] 4ebc443fa3 model_length_mismatch  -> near_miss (best Q9UGI6 id=0.9932)
+  [127/405] 4fc99f8a9a unmapped               -> no_candidates
+  [128/405] 503fa4b192 shared_accession       -> near_miss (best O60678 id=0.9981)
+  [129/405] 505208465e unmapped               -> no_match
+  [130/405] 5059929997 unmapped               -> no_candidates
+  [131/405] 53375456f8 unmapped               -> no_candidates
+  [132/405] 537f4dc421 unmapped               -> no_candidates
+  [133/405] 54091a3260 no_structure           -> no_match
+  [134/405] 5694aa6724 unmapped               -> no_candidates
+  [135/405] 578f8d0e7d unmapped               -> no_candidates
+  [136/405] 586ca65cca unmapped               -> no_candidates
+  [137/405] 587389a616 unmapped               -> no_candidates
+  [138/405] 589136b6bb unmapped               -> no_candidates
+  [139/405] 5942a00d0f shared_accession       -> near_miss (best P06881 id=0.9922)
+  [140/405] 59bc938d9b no_structure           -> recovered (Q9QXI6, uniparc_active)
+  [141/405] 5b5aa537b4 unmapped               -> no_candidates
+  [142/405] 5bcc3b3881 unmapped               -> no_candidates
+  [143/405] 5bcc656e6d unmapped               -> no_candidates
+  [144/405] 5c8c83ab16 unmapped               -> no_candidates
+  [145/405] 5d0a097d6d unmapped               -> no_candidates
+  [146/405] 5de27c7660 unmapped               -> no_candidates
+  [147/405] 5dfde8fe76 unmapped               -> no_candidates
+  [148/405] 5e54942b59 unmapped               -> no_candidates
+  [149/405] 5e7315600f no_structure           -> error
+  [150/405] 5efa2bb55c unmapped               -> no_candidates
+  [151/405] 5fae8e4e6e unmapped               -> no_candidates
+  [152/405] 5fc1f2db64 skipped_short          -> skipped_short
+  [153/405] 5fe034a891 unmapped               -> no_candidates
+  [154/405] 603c565dc9 unmapped               -> no_candidates
+  [155/405] 60a1dfb777 unmapped               -> no_candidates
+  [156/405] 62ecbc47a4 unmapped               -> no_candidates
+  [157/405] 637483b0e4 unmapped               -> no_candidates
+  [158/405] 63bd32bae2 unmapped               -> no_candidates
+  [159/405] 63e298d89c unmapped               -> no_match
+  [160/405] 645c83e642 unmapped               -> no_candidates
+  [161/405] 64c3548ade unmapped               -> no_candidates
+  [162/405] 65160c8203 skipped_short          -> skipped_short
+  [163/405] 66767127e7 unmapped               -> no_candidates
+  [164/405] 67d73013f8 unmapped               -> no_candidates
+  [165/405] 680ef3f040 unmapped               -> no_candidates
+  [166/405] 683b16301b unmapped               -> no_candidates
+  [167/405] 6852ac1c7b unmapped               -> no_candidates
+  [168/405] 6893678d12 unmapped               -> no_candidates
+  [169/405] 68b74e4ade unmapped               -> no_candidates
+  [170/405] 68e5b3c6fb unmapped               -> no_match
+  [171/405] 6a44e5ae98 unmapped               -> no_candidates
+  [172/405] 6abe3f2e68 unmapped               -> no_candidates
+  [173/405] 6ac94762d6 unmapped               -> no_candidates
+  [174/405] 6b54655c64 model_length_mismatch  -> recovered (P01857-1, uniparc_active)
+  [175/405] 6be2cc6223 no_structure           -> recovered (Q56D28, uniparc_active)
+  [176/405] 6bffca977e model_length_mismatch  -> near_miss (best P02751-1 id=0.9987)
+  [177/405] 6dcf7d9a31 shared_accession       -> recovered (P35398, existing_first_pass_file)
+  [178/405] 6e21f6a2d6 unmapped               -> no_candidates
+  [179/405] 6e6205a6d1 unmapped               -> no_candidates
+  [180/405] 6f436ab452 unmapped               -> no_match
+  [181/405] 6fa0b8c319 model_length_mismatch  -> no_match (best I3LIR5 id=0.94)
+  [182/405] 708319a336 model_length_mismatch  -> near_miss (best O00555 id=0.9992)
+  [183/405] 7088a8b64e unmapped               -> recovered (Q4L144, uniparc_inactive)
+  [184/405] 720318bb08 no_structure           -> no_match
+  [185/405] 72c5b7950f unmapped               -> no_candidates
+  [186/405] 738420f8d5 shared_accession       -> recovered (P29474, existing_first_pass_file)
+  [187/405] 738a655d8e unmapped               -> no_candidates
+  [188/405] 74636e87d8 unmapped               -> no_candidates
+  [189/405] 75b8ae869b no_structure           -> no_match
+  [190/405] 75e899adf4 unmapped               -> no_candidates
+  [191/405] 773b2a2f40 no_structure           -> no_match
+  [192/405] 773d3ca42a no_structure           -> no_match
+  [193/405] 78c685273a unmapped               -> no_candidates
+  [194/405] 797c406fbc no_structure           -> no_match
+  [195/405] 79c0efe4dc unmapped               -> no_candidates
+  [196/405] 7a4eb46c41 model_length_mismatch  -> no_match (best O35492 id=0.768)
+  [197/405] 7b54da63a5 shared_accession       -> recovered (A0A090N8H8, uniparc_inactive)
+  [198/405] 7baab31748 unmapped               -> no_candidates
+  [199/405] 7c4d3a44b3 unmapped               -> no_candidates
+  [200/405] 7c547d6293 unmapped               -> no_candidates
+  [201/405] 7d6deb5c64 skipped_short          -> skipped_short
+  [202/405] 7d7022cc27 no_structure           -> recovered (Q8VBU5, uniparc_active)
+  [203/405] 7d939807a9 unmapped               -> recovered (Q9BHT9, uniparc_inactive)
+  [204/405] 7e923f1f38 unmapped               -> no_candidates
+  [205/405] 7ea3d123fe model_length_mismatch  -> near_miss (best Q99873 id=0.973)
+  [206/405] 7f9a1fc8ea model_length_mismatch  -> near_miss (best Q6ZQW0 id=0.969)
+  [207/405] 80ffeb4c15 unmapped               -> no_candidates
+  [208/405] 815447a85c model_length_mismatch  -> recovered (Q9ULA0-2, uniparc_active)
+  [209/405] 82c229bef9 model_length_mismatch  -> near_miss (best P08913 id=0.9677)
+  [210/405] 82f4176bc0 shared_accession       -> recovered (P14598, existing_first_pass_file)
+  [211/405] 8402d68c8a unmapped               -> no_candidates
+  [212/405] 84ad987226 unmapped               -> no_candidates
+  [213/405] 85cac37158 unmapped               -> recovered (A0A0H4FQ60, uniparc_inactive)
+  [214/405] 85e697c256 shared_accession       -> recovered (P21917, existing_first_pass_file)
+  [215/405] 867988c661 unmapped               -> no_candidates
+  [216/405] 868015b31d unmapped               -> no_candidates
+  [217/405] 869523a197 model_length_mismatch  -> near_miss (best P06537 id=0.9874)
+  [218/405] 87d2f3e76d unmapped               -> no_candidates
+  [219/405] 87d440934f model_length_mismatch  -> near_miss (best E1BN64 id=0.9946)
+  [220/405] 899512f22e model_length_mismatch  -> near_miss (best Q16850 id=0.9882)
+  [221/405] 89eb7fd530 shared_accession       -> recovered (Q99873, existing_first_pass_file)
+  [222/405] 8a00d28e37 unmapped               -> no_candidates
+  [223/405] 8b4f06b329 unmapped               -> no_candidates
+  [224/405] 8b7cc61e5f model_length_mismatch  -> recovered (P01877-1, uniparc_active)
+  [225/405] 8ba0800845 unmapped               -> recovered (C3SWJ7, uniparc_inactive)
+  [226/405] 8bbcd4620b unmapped               -> no_candidates
+  [227/405] 8c47b92bf6 model_length_mismatch  -> recovered (Q9H252-1, uniparc_active)
+  [228/405] 8da1185e26 shared_accession       -> recovered (O00555, existing_first_pass_file)
+  [229/405] 8dec909e25 model_length_mismatch  -> no_match (best P97313 id=0.2062)
+  [230/405] 8f70ddd6a0 unmapped               -> no_candidates
+  [231/405] 8f82c82234 no_structure           -> no_match
+  [232/405] 9062f1923a unmapped               -> no_candidates
+  [233/405] 935aadc224 unmapped               -> no_candidates
+  [234/405] 93dfa4a8ea shared_accession       -> recovered (Q9UGI6, existing_first_pass_file)
+  [235/405] 9424e3e17e unmapped               -> no_candidates
+  [236/405] 9516c0c195 unmapped               -> recovered (W7G645, uniparc_inactive)
+  [237/405] 95978f3252 unmapped               -> no_candidates
+  [238/405] 95f8f84da7 model_length_mismatch  -> near_miss (best P30988 id=0.9626)
+  [239/405] 974b8c91cd unmapped               -> no_candidates
+  [240/405] 98cb6182f4 unmapped               -> no_candidates
+  [241/405] 99fb37ed64 unmapped               -> no_candidates
+  [242/405] 9a503536f4 model_length_mismatch  -> recovered (P02708-1, uniparc_active)
+  [243/405] 9ac4cf2873 no_structure           -> no_match
+  [244/405] 9c0fd6dbc7 no_structure           -> recovered (Q99MI5, uniparc_active)
+  [245/405] 9c5c12e737 no_structure           -> error
+  [246/405] 9cf6851197 model_length_mismatch  -> near_miss (best Q13507-3 id=0.9858)
+  [247/405] 9cf940b226 unmapped               -> no_match
+  [248/405] 9d29a0c86b unmapped               -> no_candidates
+  [249/405] 9d6793e22f model_length_mismatch  -> near_miss (best P34152 id=0.9927)
+  [250/405] a00e598971 model_length_mismatch  -> no_match (best Q96Q15 id=0.6534)
+  [251/405] a288e336b8 unmapped               -> no_candidates
+  [252/405] a2ceac97db model_length_mismatch  -> near_miss (best Q62120 id=0.9965)
+  [253/405] a2e2fda2d5 unmapped               -> no_candidates
+  [254/405] a333a47c70 unmapped               -> no_candidates
+  [255/405] a3eb3c16ef unmapped               -> recovered (Q8N4C8-2, uniparc_active)
+  [256/405] a41b88f9cc model_length_mismatch  -> recovered (Q92993, uniparc_active)
+  [257/405] a4a0ef5f6e unmapped               -> no_match
+  [258/405] a4a2d6e755 unmapped               -> no_candidates
+  [259/405] a5050ca3ba unmapped               -> no_candidates
+  [260/405] a510eadb0d model_length_mismatch  -> error
+  [261/405] a52dfbfe71 unmapped               -> recovered (G3M6G9, uniparc_inactive)
+  [262/405] a5faf46edb unmapped               -> recovered (A0A0B4ZMU3, uniparc_inactive)
+  [263/405] a6b0745f69 model_length_mismatch  -> recovered (P15692-1, uniparc_active)
+  [264/405] a6d91a02a1 no_structure           -> no_match
+  [265/405] a782af7e1e model_length_mismatch  -> error
+  [266/405] a81eec5203 model_length_mismatch  -> error
+  [267/405] a9ddebda07 model_length_mismatch  -> no_match (best Q8JZL2 id=0.8345)
+  [268/405] a9f36f26ed unmapped               -> no_candidates
+  [269/405] abad9cedc6 no_structure           -> no_match
+  [270/405] abfe47c0ad no_structure           -> no_match
+  [271/405] ac953300cd no_structure           -> no_match
+  [272/405] aca9efde3e unmapped               -> no_candidates
+  [273/405] ad000f7847 skipped_short          -> skipped_short
+  [274/405] ad31d5a02b unmapped               -> no_candidates
+  [275/405] ad40f7de01 unmapped               -> no_candidates
+  [276/405] af352449cb unmapped               -> no_candidates
+  [277/405] b09c953fac unmapped               -> no_match
+  [278/405] b0d80af617 model_length_mismatch  -> near_miss (best Q9UKL0 id=0.9938)
+  [279/405] b11c11d106 model_length_mismatch  -> error
+  [280/405] b180f3e827 unmapped               -> no_candidates
+  [281/405] b1a02ae753 unmapped               -> no_match
+  [282/405] b2d21743ad skipped_short          -> skipped_short
+  [283/405] b3571e23ff model_length_mismatch  -> no_match (best Q9NS40 id=0.6054)
+  [284/405] b3ac19c6ab no_structure           -> no_match
+  [285/405] b51224bd0e no_structure           -> no_match
+  [286/405] b5594d535d model_length_mismatch  -> error
+  [287/405] b615a76983 unmapped               -> no_candidates
+  [288/405] b6c583f4bc skipped_short          -> skipped_short
+  [289/405] b6e6a73c8f unmapped               -> recovered (O96394, uniparc_inactive)
+  [290/405] b8a54b21ed unmapped               -> no_candidates
+  [291/405] b8c1ac009e unmapped               -> no_candidates
+  [292/405] b966cb33b9 model_length_mismatch  -> recovered (Q13574-1, uniparc_active)
+  [293/405] bb48ad07a5 unmapped               -> no_candidates
+  [294/405] bbe74ccf9b unmapped               -> no_candidates
+  [295/405] bc5d7ba5d1 unmapped               -> no_candidates
+  [296/405] bcec75a2be shared_accession       -> recovered (P05177, existing_first_pass_file)
+  [297/405] bf97dd6c79 unmapped               -> no_candidates
+  [298/405] bfcedf7951 unmapped               -> no_candidates
+  [299/405] c0ace9a2e8 no_structure           -> no_match
+  [300/405] c0da8973ed unmapped               -> no_candidates
+  [301/405] c102b165a7 unmapped               -> no_candidates
+  [302/405] c182538a9a unmapped               -> no_match
+  [303/405] c30fb74e95 no_structure           -> no_match
+  [304/405] c337d24e2e unmapped               -> no_candidates
+  [305/405] c486230eb5 model_length_mismatch  -> recovered (Q04451-1, uniparc_active)
+  [306/405] c4eee74ffe unmapped               -> no_candidates
+  [307/405] c500693d89 model_length_mismatch  -> error
+  [308/405] c505e2f481 no_structure           -> no_match
+  [309/405] c5f222277c shared_accession       -> near_miss (best P16662 id=0.9981)
+  [310/405] c665f1754e unmapped               -> no_candidates
+  [311/405] c690dfc773 model_length_mismatch  -> no_match (best Q5T4S7 id=0.4706)
+  [312/405] c6f5e1dd40 model_length_mismatch  -> recovered (Q14393-1, uniparc_active)
+  [313/405] c70388e475 model_length_mismatch  -> near_miss (best Q02224-3 id=0.9552)
+  [314/405] c745b067d9 no_structure           -> no_match
+  [315/405] c7a2d996d1 model_length_mismatch  -> near_miss (best P05177 id=0.9981)
+  [316/405] c8e116cb1e unmapped               -> no_candidates
+  [317/405] c8e960ab1f no_structure           -> no_match
+  [318/405] c956cf64a0 model_length_mismatch  -> near_miss (best P51579 id=0.9743)
+  [319/405] c9706d122d no_structure           -> no_match
+  [320/405] c9fcd33445 unmapped               -> no_candidates
+  [321/405] cbbd88a885 unmapped               -> no_candidates
+  [322/405] cbbef4df14 unmapped               -> no_candidates
+  [323/405] cdecf70efe no_structure           -> no_match
+  [324/405] ce71cd6549 no_structure           -> no_match
+  [325/405] ceb5d9a673 model_length_mismatch  -> error
+  [326/405] cf36cc8126 unmapped               -> no_candidates
+  [327/405] d0d74edbc2 no_structure           -> no_match
+  [328/405] d1133443fe unmapped               -> no_candidates
+  [329/405] d16e146a06 unmapped               -> no_candidates
+  [330/405] d22fbb4bc4 unmapped               -> no_candidates
+  [331/405] d2b2b30152 unmapped               -> no_candidates
+  [332/405] d8fc96f984 unmapped               -> recovered (B2ZTR6, uniparc_inactive)
+  [333/405] d94247a676 unmapped               -> no_candidates
+  [334/405] d94efba13f unmapped               -> no_candidates
+  [335/405] d99813c586 unmapped               -> no_candidates
+  [336/405] d9d139fbfc unmapped               -> no_candidates
+  [337/405] d9edcc4bcc model_length_mismatch  -> recovered (P14091-3, uniparc_active)
+  [338/405] da0916eb55 model_length_mismatch  -> no_match (best Q5IJ49 id=0.8365)
+  [339/405] da51f50c24 no_structure           -> no_match
+  [340/405] da6b9cb66a unmapped               -> no_match
+  [341/405] da960f7a3e shared_accession       -> near_miss (best P14598 id=0.9974)
+  [342/405] dad4c254bf unmapped               -> no_candidates
+  [343/405] db386048b5 unmapped               -> no_candidates
+  [344/405] db7132e3bb shared_accession       -> near_miss (best Q9Y6F1 id=0.9981)
+  [345/405] db7c756fa2 unmapped               -> no_candidates
+  [346/405] dc0f734741 unmapped               -> no_candidates
+  [347/405] dc52a34cee shared_accession       -> recovered (P00488, existing_first_pass_file)
+  [348/405] dca65b1a19 unmapped               -> no_candidates
+  [349/405] dcabb81724 unmapped               -> no_candidates
+  [350/405] dd1740bd44 model_length_mismatch  -> near_miss (best P22909 id=0.9677)
+  [351/405] ddd19e6ee4 skipped_short          -> skipped_short
+  [352/405] e0c1e9f7d2 model_length_mismatch  -> recovered (Q9Y233-1, uniparc_active)
+  [353/405] e0d5e219fc unmapped               -> no_match
+  [354/405] e1186cc42b shared_accession       -> near_miss (best P41180 id=0.9991)
+  [355/405] e1553e1361 model_length_mismatch  -> near_miss (best Q6PKH6 id=0.9871)
+  [356/405] e1734d1841 unmapped               -> no_match
+  [357/405] e1eafe05a7 unmapped               -> no_candidates
+  [358/405] e303fa2737 unmapped               -> no_candidates
+  [359/405] e394364b14 shared_accession       -> near_miss (best P00488 id=0.9986)
+  [360/405] e3abc2dfff model_length_mismatch  -> no_match (best O35505-2 id=0.0814)
+  [361/405] e5c51cacc0 unmapped               -> no_candidates
+  [362/405] e5f5f3156f unmapped               -> no_candidates
+  [363/405] e76733b520 unmapped               -> no_candidates
+  [364/405] e7e3e361c5 model_length_mismatch  -> recovered (P21675-1, uniparc_active)
+  [365/405] e81c2102df no_structure           -> error
+  [366/405] e933d30f22 unmapped               -> no_candidates
+  [367/405] eadbc1bb4e unmapped               -> no_candidates
+  [368/405] eb59755f71 model_length_mismatch  -> recovered (O95718-1, uniparc_active)
+  [369/405] ecc6567da3 unmapped               -> no_candidates
+  [370/405] ed56c66bbd shared_accession       -> recovered (P41180, existing_first_pass_file)
+  [371/405] edd0ed9eb7 unmapped               -> no_candidates
+  [372/405] eed9056a60 unmapped               -> recovered (E2QDN0, uniparc_inactive)
+  [373/405] eef20256cc unmapped               -> no_candidates
+  [374/405] ef0b64f6da unmapped               -> no_candidates
+  [375/405] ef32cae22c unmapped               -> no_candidates
+  [376/405] ef38266d83 model_length_mismatch  -> recovered (K9LHU1, uniparc_active)
+  [377/405] ef408c4331 model_length_mismatch  -> no_match (best P21917 id=0.8951)
+  [378/405] ef669fcf89 unmapped               -> no_candidates
+  [379/405] efbae3e19d shared_accession       -> recovered (O60678, existing_first_pass_file)
+  [380/405] eff115d185 model_length_mismatch  -> recovered (Q08499-2, uniparc_active)
+  [381/405] f02e295764 unmapped               -> no_candidates
+  [382/405] f1b1fcc940 model_length_mismatch  -> recovered (P01859-1, uniparc_active)
+  [383/405] f1f942eac6 unmapped               -> no_candidates
+  [384/405] f2f6616a28 model_length_mismatch  -> near_miss (best P35918 id=0.981)
+  [385/405] f3cf54e7af unmapped               -> no_candidates
+  [386/405] f3e7c166ff no_structure           -> no_match
+  [387/405] f5e0cb808f unmapped               -> no_candidates
+  [388/405] f63a181abb no_structure           -> no_match
+  [389/405] f69754a0df model_length_mismatch  -> recovered (A0A2R8ZIX0, uniparc_active)
+  [390/405] f744dbbb39 unmapped               -> no_candidates
+  [391/405] f7eb9a549a unmapped               -> no_candidates
+  [392/405] f921db6267 no_structure           -> no_match
+  [393/405] f93f55de7a unmapped               -> no_candidates
+  [394/405] f9d9de14b0 unmapped               -> recovered (A0A8S1I9Y8, uniparc_inactive)
+  [395/405] fa5c7d1478 unmapped               -> no_match
+  [396/405] faebdf57ca unmapped               -> no_candidates
+  [397/405] fb0832dd7b no_structure           -> no_match
+  [398/405] fb6bc562b4 model_length_mismatch  -> no_match (best O08703 id=0.1252)
+  [399/405] fc5b2496c9 model_length_mismatch  -> recovered (P01106-1, uniparc_active)
+  [400/405] fd88e22bb8 unmapped               -> no_candidates
+  [401/405] fe4e151a28 model_length_mismatch  -> recovered (P60174-3, uniparc_active)
+  [402/405] fe6d53fc64 model_length_mismatch  -> near_miss (best Q14643 id=0.9772)
+  [403/405] fed3ac9197 unmapped               -> no_candidates
+  [404/405] ff8d73d1c0 unmapped               -> no_match
+  [405/405] ff97b8cace shared_accession       -> recovered (P06881, existing_first_pass_file)
+
+this run:
+  unmapped               no_candidates=184  no_match=21  recovered=19
+  no_structure           error=3  no_match=53  recovered=6
+  model_length_mismatch  error=7  near_miss=25  no_match=16  recovered=32
+  shared_accession       near_miss=7  recovered=20
+  skipped_short          skipped_short=12
+all records so far:
+  unmapped               no_candidates=184  no_match=21  recovered=19
+  no_structure           error=3  no_match=53  recovered=6
+  model_length_mismatch  error=7  near_miss=25  no_match=16  recovered=32
+  shared_accession       near_miss=7  recovered=20
+  skipped_short          skipped_short=12
+recovered by match_type: {'inactive': 18, 'other_species': 8, 'active': 34, 'shared_group': 17}
+
+first-pass usable 3610 + recovered 77 = 3687 / 4015
+EXIT=0

@@ -1,0 +1,199 @@
+{
+  "arm": "D_bindingdb_esmif1",
+  "dataset": "bindingdb",
+  "split": "random",
+  "generated": "2026-10-23T20:17:36",
+  "checkpoint_path": "/home/dmlab/nisarg/CMA-DTI/result/3dprot_bindingdb_random/best_model.pth",
+  "checkpoint_sha256": "bbef9f7ea7355504ba0db7ae234224cf8e55b4d15321255195cdfb2bffee61fd",
+  "checkpoint_keys": 176,
+  "strict_load": {
+    "strict": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "source_code": {
+    "branch": "3d-protein-v1",
+    "commit": "7d7cf70",
+    "exported_to": "/home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/_src/3d-protein-v1",
+    "method": "git archive"
+  },
+  "training_log": "/home/dmlab/nisarg/CMA-DTI/logs/3dprot_bindingdb_random.log",
+  "config_dump": {
+    "DRUG": {
+      "NODE_IN_FEATS": 75,
+      "PADDING": true,
+      "HIDDEN_LAYERS": [
+        128,
+        128,
+        1280
+      ],
+      "NODE_IN_EMBEDDING": 128,
+      "MAX_NODES": 290
+    },
+    "PROTEIN": {
+      "NUM_FILTERS": [
+        128,
+        128,
+        128
+      ],
+      "KERNEL_SIZE": [
+        3,
+        6,
+        9
+      ],
+      "EMBEDDING_DIM": 128,
+      "PADDING": true,
+      "ESM_FEATURE_DIM": 1280,
+      "USE_3D": true
+    },
+    "BCN": {
+      "HEADS": 8,
+      "DROPOUT": 0.2
+    },
+    "DECODER": {
+      "NAME": "MLP",
+      "IN_DIM": 1280,
+      "HIDDEN_DIM": 512,
+      "OUT_DIM": 128,
+      "BINARY": 1
+    },
+    "SOLVER": {
+      "MAX_EPOCH": 100,
+      "BATCH_SIZE": 64,
+      "NUM_WORKERS": 0,
+      "LR": 5e-05,
+      "DA_LR": 0.001,
+      "SEED": 42,
+      "USE_CACHE": true
+    },
+    "RESULT": {
+      "OUTPUT_DIR": "./result",
+      "SAVE_MODEL": false
+    },
+    "DA": {
+      "TASK": false,
+      "METHOD": "CDAN",
+      "USE": false,
+      "INIT_EPOCH": 10,
+      "LAMB_DA": 1,
+      "RANDOM_LAYER": false,
+      "ORIGINAL_RANDOM": false,
+      "RANDOM_DIM": 256,
+      "USE_ENTROPY": true
+    },
+    "COMET": {
+      "WORKSPACE": "pz-white",
+      "PROJECT_NAME": "CMA_Vanilla",
+      "USE": false,
+      "TAG": "Non_DA"
+    }
+  },
+  "config_matches_training_log": true,
+  "ablation_flags": {
+    "FUSION_RESIDUAL": false,
+    "note": "3d-protein-v1 has no ABLATION config section and no residual code; residual is absent by construction (no fusion_residual_norm module or keys)"
+  },
+  "model_has_fusion_residual": false,
+  "protein_use_3d": true,
+  "protein_encoder": "ESM-IF1 esm_if1_gvp4_t16_142M_UR50 on AlphaFold DB structures (512-dim, learned proj_if1 -> 1280); ESM-2 650M 1280-dim features via Identity for proteins without a usable structure; all read from cache/esmif1",
+  "chemberta_path": "/home/dmlab/nisarg/CMA-DTI/chemberta_model",
+  "seed": 42,
+  "batch_size": 16,
+  "model_eval": true,
+  "no_grad": true,
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.12.0.dev20260408+cu128",
+    "dgl": "2.5.0+cu124",
+    "dgllife": "0.3.2",
+    "transformers": "5.16.1",
+    "sklearn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 4500 Blackwell"
+  },
+  "vram": {
+    "cap_mib": 10240,
+    "cap_fraction": 0.31877843109023624,
+    "total_mib": 32123,
+    "free_at_start_mib": 25980,
+    "peak_allocated_mib": 2334,
+    "peak_reserved_mib": 4752
+  },
+  "embedding_cache": {
+    "shared_dirs_read_only": [
+      "/home/dmlab/nisarg/CMA-DTI/cache/chemberta",
+      "/home/dmlab/nisarg/CMA-DTI/cache/esmif1"
+    ],
+    "private_dir": "/home/dmlab/nisarg/CMA-DTI/result/failure_analysis_random/_cache",
+    "stats_per_lookup": {
+      "chemberta": {
+        "shared_hits": 9840,
+        "private_hits": 0,
+        "computed": 0
+      },
+      "esm": {
+        "shared_hits": 0,
+        "private_hits": 0,
+        "computed": 0
+      }
+    }
+  },
+  "dataset_files_md5": {
+    "train": "ed42c091d545cbf179557a7d401a2efb",
+    "val": "25e94610e1301333100f2be2ccbbd41a",
+    "test": "470a44796a54cc35db9415593682868c"
+  },
+  "sanity_gate": {
+    "rescored_test_auroc": 0.9498959246993404,
+    "logged_test_auroc": 0.9498930299347603,
+    "abs_diff": 2.8947645800414534e-06,
+    "match_4dp": true
+  },
+  "notes": "logit = model forward output; prob = sigmoid(logit). No calibration, no transform, no threshold.",
+  "structure_coverage": {
+    "source_of_truth": "has_structure flag in cache/esmif1/<md5(sequence)>.pt, i.e. the records the checkpoint consumed",
+    "test": {
+      "proteins_total": 1441,
+      "esmif1": 1299,
+      "esm2_fallback": 142
+    },
+    "train": {
+      "proteins_total": 2347,
+      "esmif1": 2044,
+      "esm2_fallback": 303
+    },
+    "structure_set": {
+      "id": "alphafold_data (AlphaFold DB download 2026-09-23) -> cache/esmif1 precompute 2026-09-24",
+      "selection_files": {
+        "alphafold_data/usable_structures.json": "71ba2a8a4faa163e9af75d71715e34e8",
+        "alphafold_data/fallback_list.json": "7a9dbc2f400eb03980286ef8bb323f8b"
+      },
+      "precompute_report": {
+        "path": "cache/esmif1_report.txt",
+        "md5": "096e27db17238f014232fa5dab93d467",
+        "generated": "2026-09-24 23:29:59",
+        "esmif1_records": 3610,
+        "esm2_fallback_records": 405
+      },
+      "precompute_code": "precompute_protein_3d.py at 3d-protein-v1 (commit 7f9de35 introduced it)",
+      "cache_esmif1_newest_record_mtime": "2026-09-24T23:28:13",
+      "alphafold_recovered_used": false,
+      "alphafold_recovered_note": "alphafold_recovered/ (2026-10-20) was NOT used: these checkpoints were trained 2026-09-25/26 on cache/esmif1, which predates it and was not regenerated."
+    }
+  },
+  "esmif1_proteins_without_alphafold_structure": {
+    "test": 142,
+    "train": 303
+  },
+  "row_counts": {
+    "per_pair": 9840,
+    "proteins": 1441,
+    "drugs": 6951,
+    "test_pairs_in_split": 9840,
+    "train_pairs_in_split": 34439
+  },
+  "id_scheme": "BDD#####/BDP##### from _ids/bindingdb_*_ids.csv (sorted string order over random train+val+test)",
+  "train_counts_source": "this arm's datasets/bindingdb/random/train.csv only (val excluded)"
+}

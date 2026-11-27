@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "main.py",
+    "--cfg",
+    "configs/CMA.yaml",
+    "--data",
+    "bindingdb",
+    "--split",
+    "protein_cluster",
+    "--esm_path",
+    "./esm2_model",
+    "--chemberta_path",
+    "./chemberta_model",
+    "--output_dir",
+    "result/bindingdb_protein_cluster_esm2/seed44",
+    "SOLVER.SEED",
+    "44",
+    "PROTEIN.ENCODER",
+    "esm2"
+  ],
+  "command": "/home/dmlab/nisarg/CMA-DTI/cmadti_env/bin/python main.py --cfg configs/CMA.yaml --data bindingdb --split protein_cluster --esm_path ./esm2_model --chemberta_path ./chemberta_model --output_dir result/bindingdb_protein_cluster_esm2/seed44 SOLVER.SEED 44 PROTEIN.ENCODER esm2",
+  "config_yaml": "ABLATION:\n  LIGAND_ONLY: false\n  LIGAND_ONLY_PROTEIN_INDEX: 1\nBCN:\n  DROPOUT: 0.2\n  HEADS: 8\nCOMET:\n  PROJECT_NAME: CMA_Vanilla\n  TAG: Non_DA\n  USE: false\n  WORKSPACE: pz-white\nDA:\n  INIT_EPOCH: 10\n  LAMB_DA: 1\n  METHOD: CDAN\n  ORIGINAL_RANDOM: false\n  RANDOM_DIM: 256\n  RANDOM_LAYER: false\n  TASK: false\n  USE: false\n  USE_ENTROPY: true\nDECODER:\n  BINARY: 1\n  HIDDEN_DIM: 512\n  IN_DIM: 1280\n  NAME: MLP\n  OUT_DIM: 128\nDRUG:\n  HIDDEN_LAYERS:\n  - 128\n  - 128\n  - 1280\n  MAX_NODES: 290\n  NODE_IN_EMBEDDING: 128\n  NODE_IN_FEATS: 75\n  PADDING: true\nPROTEIN:\n  EMBEDDING_DIM: 128\n  ENCODER: esm2\n  ESM_FEATURE_DIM: 1280\n  KERNEL_SIZE:\n  - 3\n  - 6\n  - 9\n  NUM_FILTERS:\n  - 128\n  - 128\n  - 128\n  PADDING: true\n  SAPROT_CACHE_DIR: cache/saprot\n  SAPROT_FULL_CACHE_DIR: cache/saprot\n  SAPROT_MASKED_CACHE_DIR: cache/saprot_masked\n  SAPROT_SEQUENCES: cache/saprot_sequences.json\n  USE_3D: false\nRANK:\n  DRUGS_PER_PROTEIN: 8\n  LAMBDA: 0.2\n  LOSS: pairwise\n  PROTEINS_PER_BATCH: 4\n  TEMPERATURE: 1.0\n  USE: false\nRESULT:\n  OUTPUT_DIR: result/bindingdb_protein_cluster_esm2/seed44\n  SAVE_MODEL: false\nSOLVER:\n  BATCH_SIZE: 64\n  DA_LR: 0.001\n  LR: 5.0e-05\n  MAX_EPOCH: 100\n  NUM_WORKERS: 0\n  SEED: 44\n  USE_CACHE: true\n",
+  "data": "bindingdb",
+  "device": "cuda",
+  "git_branch": "ablation-rank-loss",
+  "git_commit": "5c1b1795b42d6de1eb5ec045133efa6a02eb2cf0",
+  "git_dirty": false,
+  "git_dirty_files": [],
+  "hostname": "dmlab",
+  "seed": 44,
+  "split": "protein_cluster",
+  "started": "2026-11-19 11:24:19"
+}

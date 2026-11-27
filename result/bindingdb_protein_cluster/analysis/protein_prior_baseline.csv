@@ -1,0 +1,3 @@
+baseline,pooled_auroc,pooled_ap,within_target_ap_55,within_target_ap_33,n_targets_55,n_targets_33,distinct_scores,test_targets_seen_in_train,train_positive_rate,test_positive_rate
+"per-target train prior, 5 pseudocounts",0.5,0.4687888347194341,0.48711980409223077,0.48642911427651514,82,117,1,0,0.4219455024904776,0.4687888347194341
+"ORACLE own-test-prevalence (peeks at labels, not a floor)",0.9059183580458313,0.8941357139864313,,,82,117,127,0,0.4219455024904776,0.4687888347194341

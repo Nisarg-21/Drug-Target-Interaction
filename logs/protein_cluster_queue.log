@@ -1,0 +1,189 @@
+2026-11-18 13:01:57 ================================================================
+2026-11-18 13:01:57 queue start: commit 5c1b179
+2026-11-18 13:01:57 split: datasets/bindingdb/protein_cluster (seed-42 split, 82 primary / 117 secondary eligible test targets)
+2026-11-18 13:01:57 waves: s42 s43 s44 (saprot_full, saprot_masked, esm2) then ligand_only s42
+2026-11-18 13:01:57 WAVE seed42 START: saprot_full saprot_masked esm2 (cap 3 concurrent, gate 8000 MiB)
+2026-11-18 13:01:57 START saprot_full seed42 -> result/bindingdb_protein_cluster_saprot_full/seed42 (pid 668092, 32124 MiB free, 201G disk)
+2026-11-18 13:04:58 START saprot_masked seed42 -> result/bindingdb_protein_cluster_saprot_masked/seed42 (pid 682320, 26766 MiB free, 201G disk)
+2026-11-18 13:07:58 START esm2 seed42 -> result/bindingdb_protein_cluster_esm2/seed42 (pid 726618, 21413 MiB free, 201G disk)
+2026-11-19 00:22:12 DONE saprot_full seed42: Test at Best Model of Epoch 27 with test loss 1.6635098159313202  AUROC 0.5182792135545574 AUPRC 0.4711230562116385 Sensitivity 0.7410277323121884 Specificity 0.31689760656525146 Accuracy 0.5157250740
+2026-11-19 00:22:56 DONE saprot_masked seed42: Test at Best Model of Epoch 1 with test loss 0.7362051864222783  AUROC 0.5867555756873523 AUPRC 0.5089911727053458 Sensitivity 0.9861337681512777 Specificity 0.06010437285223963 Accuracy 0.49421661404
+2026-11-19 00:22:56 DONE esm2 seed42: Test at Best Model of Epoch 2 with test loss 0.7624244035744085  AUROC 0.5830363713917253 AUPRC 0.5086041111075592 Sensitivity 0.9794045675001214 Specificity 0.09843440703645233 Accuracy 0.51142338203
+2026-11-19 00:22:56 WAVE seed42 COMPLETE: 3/3 ok, 0 failed
+2026-11-19 00:23:00 METRICS seed42 -> result/wave_metrics_seed42.txt
+==============================================================================
+protein_cluster wave metrics - seed 42
+==============================================================================
+NOT PRESENT (run absent or unfinished): ligand_only
+
+[within-target average precision]  mean over targets, higher is better
+  arm                    prim/all         prim/veri        seco/all         seco/veri
+  -------------------------------------------------------------------------------------
+  saprot_full       0.5679 (n= 82)   0.5620 (n= 80)   0.5989 (n=117)   0.5934 (n=114)
+  saprot_masked     0.5795 (n= 82)   0.5757 (n= 80)   0.5888 (n=117)   0.5832 (n=114)
+  esm2              0.5933 (n= 82)   0.5911 (n= 80)   0.5923 (n=117)   0.5888 (n=114)
+
+  column key: <eligibility>/<subset>; prim=>=5 pos & >=5 neg, seco=>=3/>=3; all=every eligible target, veri=real 3Di only
+
+[pooled over all test pairs]
+  arm                 AUROC        AP    pairs  targets  pos_rate
+  saprot_full        0.5183    0.4711    10461      693    0.4688
+  saprot_masked      0.5868    0.5090    10461      693    0.4688
+  esm2               0.5830    0.5086    10461      693    0.4688
+
+[paired saprot_full - saprot_masked, per target]
+  set                                   n  mean diff      sem   median  full>mask
+  primary 5/5 / all eligible           82    -0.0116   0.0166  -0.0190    38/82  
+  primary 5/5 / verified-structure     80    -0.0137   0.0169  -0.0221    36/80  
+  secondary 3/3 / all eligible        117    +0.0101   0.0191  +0.0044    59/117 
+  secondary 3/3 / verified-structure  114    +0.0102   0.0196  +0.0022    57/114 
+
+  Wilcoxon signed-rank on primary 5/5/all eligible (n=82): statistic=1536.0, p=0.4442
+  Paired because both arms score the same targets on the same pairs:
+  the unpaired spread is dominated by how hard each target is.
+
+  saprot_full: commit 5c1b1795b, started 2026-11-18 13:02:04
+
+  saprot_masked: commit 5c1b1795b, started 2026-11-18 13:05:04
+
+  esm2: commit 5c1b1795b, started 2026-11-18 13:08:04
+
+2026-11-19 00:23:00 WAVE seed43 START: saprot_full saprot_masked esm2 (cap 3 concurrent, gate 8000 MiB)
+2026-11-19 00:23:00 START saprot_full seed43 -> result/bindingdb_protein_cluster_saprot_full/seed43 (pid 3288733, 32124 MiB free, 201G disk)
+2026-11-19 00:26:00 START saprot_masked seed43 -> result/bindingdb_protein_cluster_saprot_masked/seed43 (pid 3328281, 26942 MiB free, 201G disk)
+2026-11-19 00:29:00 START esm2 seed43 -> result/bindingdb_protein_cluster_esm2/seed43 (pid 3381331, 21763 MiB free, 201G disk)
+2026-11-19 11:12:22 DONE saprot_full seed43: Test at Best Model of Epoch 1 with test loss 0.7369005734600672  AUROC 0.5782860689499686 AUPRC 0.5021165830280719 Sensitivity 0.9985725935973546 Specificity 0.0014396256970596317 Accuracy 0.468884427
+2026-11-19 11:18:02 DONE saprot_masked seed43: Test at Best Model of Epoch 1 with test loss 0.8414404893793711  AUROC 0.47179965468358326 AUPRC 0.4424949719693956 Sensitivity 0.8631729198892387 Specificity 0.11427028970410827 Accuracy 0.4653474810
+2026-11-19 11:18:02 DONE esm2 seed43: Test at Best Model of Epoch 72 with test loss 2.2320583484521728  AUROC 0.53388033874651 AUPRC 0.5054870856472592 Sensitivity 0.7785481238216663 Specificity 0.2400575849846936 Accuracy 0.4924959372438
+2026-11-19 11:18:02 WAVE seed43 COMPLETE: 3/3 ok, 0 failed
+2026-11-19 11:18:12 METRICS seed43 -> result/wave_metrics_seed43.txt
+==============================================================================
+protein_cluster wave metrics - seed 43
+==============================================================================
+NOT PRESENT (run absent or unfinished): ligand_only
+
+[within-target average precision]  mean over targets, higher is better
+  arm                    prim/all         prim/veri        seco/all         seco/veri
+  -------------------------------------------------------------------------------------
+  saprot_full       0.5753 (n= 82)   0.5723 (n= 80)   0.6001 (n=117)   0.5964 (n=114)
+  saprot_masked     0.5802 (n= 82)   0.5757 (n= 80)   0.5840 (n=117)   0.5788 (n=114)
+  esm2              0.5721 (n= 82)   0.5675 (n= 80)   0.5822 (n=117)   0.5790 (n=114)
+
+  column key: <eligibility>/<subset>; prim=>=5 pos & >=5 neg, seco=>=3/>=3; all=every eligible target, veri=real 3Di only
+
+[pooled over all test pairs]
+  arm                 AUROC        AP    pairs  targets  pos_rate
+  saprot_full        0.5783    0.5021    10461      693    0.4688
+  saprot_masked      0.4718    0.4425    10461      693    0.4688
+  esm2               0.5339    0.5055    10461      693    0.4688
+
+[paired saprot_full - saprot_masked, per target]
+  set                                   n  mean diff      sem   median  full>mask
+  primary 5/5 / all eligible           82    -0.0048   0.0186  -0.0113    38/82  
+  primary 5/5 / verified-structure     80    -0.0035   0.0187  -0.0113    37/80  
+  secondary 3/3 / all eligible        117    +0.0161   0.0166  +0.0056    60/117 
+  secondary 3/3 / verified-structure  114    +0.0176   0.0168  +0.0056    59/114 
+
+  Wilcoxon signed-rank on primary 5/5/all eligible (n=82): statistic=1573.0, p=0.5525
+  Paired because both arms score the same targets on the same pairs:
+  the unpaired spread is dominated by how hard each target is.
+
+  saprot_full: commit 5c1b1795b, started 2026-11-19 00:23:07
+
+  saprot_masked: commit 5c1b1795b, started 2026-11-19 00:26:07
+
+  esm2: commit 5c1b1795b, started 2026-11-19 00:29:07
+
+2026-11-19 11:18:12 WAVE seed44 START: saprot_full saprot_masked esm2 (cap 3 concurrent, gate 8000 MiB)
+2026-11-19 11:18:13 START saprot_full seed44 -> result/bindingdb_protein_cluster_saprot_full/seed44 (pid 1662153, 32124 MiB free, 200G disk)
+2026-11-19 11:21:13 START saprot_masked seed44 -> result/bindingdb_protein_cluster_saprot_masked/seed44 (pid 1695818, 26764 MiB free, 200G disk)
+2026-11-19 11:24:13 START esm2 seed44 -> result/bindingdb_protein_cluster_esm2/seed44 (pid 1766527, 21407 MiB free, 200G disk)
+2026-11-19 21:54:11 DONE saprot_full seed44: Test at Best Model of Epoch 2 with test loss 0.7635010150147648  AUROC 0.5835676443537405 AUPRC 0.5238422004108527 Sensitivity 0.8507340944431618 Specificity 0.25787295298580654 Accuracy 0.53579963669
+2026-11-19 21:58:54 DONE saprot_masked seed44: Test at Best Model of Epoch 5 with test loss 0.8985656409001932  AUROC 0.5491294653275955 AUPRC 0.49547756438772916 Sensitivity 0.9037520389674241 Specificity 0.20280727007327562 Accuracy 0.5314023515
+2026-11-19 21:58:54 DONE esm2 seed44: Test at Best Model of Epoch 15 with test loss 1.1486530438428972  AUROC 0.617478036460928 AUPRC 0.5351350300002979 Sensitivity 0.9842985316100532 Specificity 0.07558034909563068 Accuracy 0.50157728701
+2026-11-19 21:58:54 WAVE seed44 COMPLETE: 3/3 ok, 0 failed
+2026-11-19 21:58:58 METRICS seed44 -> result/wave_metrics_seed44.txt
+==============================================================================
+protein_cluster wave metrics - seed 44
+==============================================================================
+NOT PRESENT (run absent or unfinished): ligand_only
+
+[within-target average precision]  mean over targets, higher is better
+  arm                    prim/all         prim/veri        seco/all         seco/veri
+  -------------------------------------------------------------------------------------
+  saprot_full       0.5779 (n= 82)   0.5750 (n= 80)   0.5897 (n=117)   0.5848 (n=114)
+  saprot_masked     0.5826 (n= 82)   0.5773 (n= 80)   0.5808 (n=117)   0.5761 (n=114)
+  esm2              0.6126 (n= 82)   0.6107 (n= 80)   0.6088 (n=117)   0.6055 (n=114)
+
+  column key: <eligibility>/<subset>; prim=>=5 pos & >=5 neg, seco=>=3/>=3; all=every eligible target, veri=real 3Di only
+
+[pooled over all test pairs]
+  arm                 AUROC        AP    pairs  targets  pos_rate
+  saprot_full        0.5836    0.5238    10461      693    0.4688
+  saprot_masked      0.5491    0.4955    10461      693    0.4688
+  esm2               0.6175    0.5351    10461      693    0.4688
+
+[paired saprot_full - saprot_masked, per target]
+  set                                   n  mean diff      sem   median  full>mask
+  primary 5/5 / all eligible           82    -0.0046   0.0180  -0.0073    39/82  
+  primary 5/5 / verified-structure     80    -0.0023   0.0184  -0.0042    39/80  
+  secondary 3/3 / all eligible        117    +0.0089   0.0167  -0.0078    54/117 
+  secondary 3/3 / verified-structure  114    +0.0087   0.0169  -0.0073    53/114 
+
+  Wilcoxon signed-rank on primary 5/5/all eligible (n=82): statistic=1665.0, p=0.866
+  Paired because both arms score the same targets on the same pairs:
+  the unpaired spread is dominated by how hard each target is.
+
+  saprot_full: commit 5c1b1795b, started 2026-11-19 11:18:56
+
+  saprot_masked: commit 5c1b1795b, started 2026-11-19 11:21:19
+
+  esm2: commit 5c1b1795b, started 2026-11-19 11:24:19
+
+2026-11-19 21:58:58 WAVE seed42 START: ligand_only (cap 3 concurrent, gate 8000 MiB)
+2026-11-19 21:58:59 START ligand_only seed42 -> result/bindingdb_protein_cluster_ligand_only/seed42 (pid 16977, 29432 MiB free, 199G disk)
+2026-11-20 07:07:52 DONE ligand_only seed42: Test at Best Model of Epoch 1 with test loss 0.9638767983855271  AUROC 0.4062371108144835 AUPRC 0.4429377054921987 Sensitivity 0.8670473081429348 Specificity 0.0030592046062517175 Accuracy 0.408087180
+2026-11-20 07:07:52 WAVE seed42 COMPLETE: 1/1 ok, 0 failed
+2026-11-20 07:07:57 METRICS seed42 -> result/wave_metrics_seed42.txt
+==============================================================================
+protein_cluster wave metrics - seed 42
+==============================================================================
+
+[within-target average precision]  mean over targets, higher is better
+  arm                    prim/all         prim/veri        seco/all         seco/veri
+  -------------------------------------------------------------------------------------
+  saprot_full       0.5679 (n= 82)   0.5620 (n= 80)   0.5989 (n=117)   0.5934 (n=114)
+  saprot_masked     0.5795 (n= 82)   0.5757 (n= 80)   0.5888 (n=117)   0.5832 (n=114)
+  esm2              0.5933 (n= 82)   0.5911 (n= 80)   0.5923 (n=117)   0.5888 (n=114)
+  ligand_only       0.5538 (n= 82)   0.5469 (n= 80)   0.5793 (n=117)   0.5714 (n=114)
+
+  column key: <eligibility>/<subset>; prim=>=5 pos & >=5 neg, seco=>=3/>=3; all=every eligible target, veri=real 3Di only
+
+[pooled over all test pairs]
+  arm                 AUROC        AP    pairs  targets  pos_rate
+  saprot_full        0.5183    0.4711    10461      693    0.4688
+  saprot_masked      0.5868    0.5090    10461      693    0.4688
+  esm2               0.5830    0.5086    10461      693    0.4688
+  ligand_only        0.4062    0.4429    10461      693    0.4688
+
+[paired saprot_full - saprot_masked, per target]
+  set                                   n  mean diff      sem   median  full>mask
+  primary 5/5 / all eligible           82    -0.0116   0.0166  -0.0190    38/82  
+  primary 5/5 / verified-structure     80    -0.0137   0.0169  -0.0221    36/80  
+  secondary 3/3 / all eligible        117    +0.0101   0.0191  +0.0044    59/117 
+  secondary 3/3 / verified-structure  114    +0.0102   0.0196  +0.0022    57/114 
+
+  Wilcoxon signed-rank on primary 5/5/all eligible (n=82): statistic=1536.0, p=0.4442
+  Paired because both arms score the same targets on the same pairs:
+  the unpaired spread is dominated by how hard each target is.
+
+  saprot_full: commit 5c1b1795b, started 2026-11-18 13:02:04
+
+  saprot_masked: commit 5c1b1795b, started 2026-11-18 13:05:04
+
+  esm2: commit 5c1b1795b, started 2026-11-18 13:08:04
+
+  ligand_only: commit 5c1b1795b, started 2026-11-19 21:59:05
+
+2026-11-20 07:07:57 queue finished: all waves done
+2026-11-20 07:07:57 per-seed tables: result/wave_metrics_seed{42,43,44}.txt
