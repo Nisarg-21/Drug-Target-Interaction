@@ -64,3 +64,23 @@ tools/
 chemberta_model/
 esm2_model/
 cmadti_env/
+
+# --- Hard size/asset guards (wrap-up, v1.0-dh307) ---
+# Nothing in these classes belongs in the repo: checkpoints are regenerable by
+# training, caches by the precompute scripts, structures by fetch_alphafold.py, and
+# the protein_cluster split by scripts/make_cluster_split.py at a fixed seed (verified
+# byte-identical across reruns). result/ and logs/ stay ignored wholesale; the small
+# metric artefacts that ARE in the repo were added explicitly with `git add -f` and
+# remain tracked regardless of these rules.
+*.tar.gz
+*.tgz
+*.npy
+*.cif
+*.pdb
+*.fasta
+*.bcif
+# per-epoch training logs are tqdm carriage-return spam (~3 MB each); only the
+# queue/summary logs are tracked
+logs/*.log
+# source-tree copies taken for one analysis; the same code is already in git history
+result/failure_analysis_random/_src/
